@@ -96,13 +96,17 @@
 }
 
 <%-- dropdown menu icon --%>
+<%-- Marble: no icon font, draw the caret as an SVG mask --%>
 .adwindow-breadcrumb-menu::after {
-	font-family: var(--zk-icon-font-family);
-	font-weight: 900;
-    font-style: normal;
-	font-size: 12px;
-    content: "\f0d7";
-    margin-left: 3px;
+	content: '';
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	margin-left: 3px;
+	vertical-align: middle;
+	background-color: currentColor;
+	-webkit-mask: url(${c:encodeURL('~./zul/img/icons/chevron-down.svg')}) center / contain no-repeat;
+	mask: url(${c:encodeURL('~./zul/img/icons/chevron-down.svg')}) center / contain no-repeat;
 }
 
 <%-- div container of detail tabbox --%>

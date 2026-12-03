@@ -68,9 +68,10 @@ div.z-listbox-body .z-listgroup-header {
 	font-size: 18px;
 	padding-top: 2px;
 }
-.z-icon-listgroup-close::before {
-	content: "\f105";
+<%-- Marble: SVG masks instead of Font Awesome glyphs --%>
+.z-icon-listgroup-close {
+	--_icon: url(${c:encodeURL('~./zul/img/icons/chevron-right.svg')});
 }
-.z-icon-listgroup-open::before {
-	content: "\f107";
+.z-icon-listgroup-open {
+	--_icon: url(${c:encodeURL('~./zul/img/icons/chevron-down.svg')});
 }

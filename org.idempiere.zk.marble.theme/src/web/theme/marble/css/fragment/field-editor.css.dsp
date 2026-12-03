@@ -301,3 +301,17 @@ span.grid-combobox-editor {
 .adwindow-form .z-checkbox {
 	align-items: flex-start;
 }
+
+<%-- Marble: layout grid cells (info windows, process parameters) are nowrap + ellipsis, which cut labels
+     such as "Document No" in 8% columns; let the text wrap like iceblue_c, overflow clipping stays --%>
+.grid-layout .z-row-inner,
+.grid-layout .z-row-content,
+.grid-layout td.z-cell,
+.grid-layout .form-label {
+	white-space: normal;
+	text-overflow: clip;
+}
+.grid-layout .z-row-content .z-label,
+.grid-layout .form-label .z-label {
+	white-space: normal;
+}
