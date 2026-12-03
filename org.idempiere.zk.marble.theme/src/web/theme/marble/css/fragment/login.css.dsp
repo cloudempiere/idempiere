@@ -238,6 +238,17 @@ td.login-label.form-label-above-input:has(> .z-a) {
 	.login-box-header {
 		display: none;
 	}
+	.password-reset-box .login-box-header {
+		display: block;
+		height: auto;
+		padding: var(--login-mobile-gutter) var(--login-mobile-gutter) 0;
+	}
+	.password-reset-box .login-box-header-txt {
+		display: inline-block;
+		padding: 0;
+		font-size: var(--zk-typescale-title-large-size, 22px);
+		font-weight: var(--zk-font-weight-semibold, 600);
+	}
 	.login-box-body,
 	.login-box-footer {
 		width: 100%;
@@ -390,5 +401,62 @@ td.login-label.form-label-above-input:has(> .z-a) {
 	.login-box-footer .btn-ok.login-btn {
 		width: 100%;
 		font-size: var(--zk-typescale-label-large-size);
+	}
+}
+
+/* Reset-password screens (ResetPasswordPanel, PasswordResetPanel): one labelled
+   action, with "Back" as a text link below it */
+.password-reset-box .login-box-footer .confirm-panel-right {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--zk-spacing-1, 4px);
+	width: 100%;
+}
+.password-reset-box .login-box-footer {
+	height: auto;
+	padding-bottom: var(--zk-spacing-6, 24px);
+}
+.password-reset-box .login-box-footer .confirm-panel,
+.password-reset-box .login-box-footer-pnl {
+	width: 100%;
+}
+.password-reset-box .login-box-footer .confirm-panel-right > .z-hlayout-inner {
+	padding: 0;
+}
+.password-reset-box .login-box-footer .btn-ok.login-btn {
+	min-width: 220px;
+	height: 40px;
+	font-size: var(--zk-typescale-label-large-size);
+}
+.password-reset-box .login-box-footer .btn-cancel.login-btn,
+.mobile .password-reset-box .login-box-footer .btn-cancel.login-btn {
+	background: transparent;
+	color: var(--zk-color-primary);
+	box-shadow: none;
+	height: 36px;
+	font-size: var(--zk-typescale-label-large-size) !important;
+}
+.password-reset-box .login-box-footer .btn-cancel.login-btn:hover {
+	background: color-mix(in srgb, var(--zk-color-primary) 8%, transparent);
+}
+.password-reset-box .login-box-footer .btn-cancel.login-btn [class*="z-icon-"] {
+	display: none;
+}
+@media screen and (max-width: 659px) {
+	.password-reset-box .login-box-footer .confirm-panel-right {
+		align-items: stretch;
+	}
+	.password-reset-box .login-box-footer .btn-ok.login-btn,
+	.password-reset-box .login-box-footer .btn-cancel.login-btn {
+		width: 100%;
+	}
+	.password-reset-box .login-box-footer .btn-ok.login-btn {
+		height: 44px;
+	}
+	.password-reset-box .password-reset-message {
+		display: block;
+		text-align: left;
+		color: var(--zk-text-secondary-color, rgba(0, 0, 0, .70));
 	}
 }

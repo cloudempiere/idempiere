@@ -114,6 +114,7 @@ public class ResetPasswordPanel extends Window implements EventListener<Event>
         init();
         this.setId("resetPasswordPanel");
         this.setSclass("login-box");
+        LayoutUtils.addSclass("password-reset-box", this);
         
         loadData();
     }
@@ -220,8 +221,10 @@ public class ResetPasswordPanel extends Window implements EventListener<Event>
         pnlButtons.addActionListener(this);
         LayoutUtils.addSclass(ITheme.LOGIN_BOX_FOOTER_PANEL_CLASS, pnlButtons);
         ZKUpdateUtil.setWidth(pnlButtons, null);
-        pnlButtons.getButton(ConfirmPanel.A_OK).setSclass(ITheme.LOGIN_BUTTON_CLASS);
-        pnlButtons.getButton(ConfirmPanel.A_CANCEL).setSclass(ITheme.LOGIN_BUTTON_CLASS);
+        pnlButtons.getButton(ConfirmPanel.A_OK).addSclass(ITheme.LOGIN_BUTTON_CLASS);
+        pnlButtons.getButton(ConfirmPanel.A_OK).setLabel(Msg.getMsg(m_ctx, "ResetPassword"));
+        pnlButtons.getButton(ConfirmPanel.A_CANCEL).addSclass(ITheme.LOGIN_BUTTON_CLASS);
+        pnlButtons.getButton(ConfirmPanel.A_CANCEL).setLabel(Msg.getMsg(m_ctx, "back"));
         div.appendChild(pnlButtons);
         this.appendChild(div);
 	}
