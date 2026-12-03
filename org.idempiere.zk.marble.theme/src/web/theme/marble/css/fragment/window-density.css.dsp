@@ -42,6 +42,27 @@
 	--zk-group-padding-y:        4px;
 	--zk-group-padding-x:        8px;
 }
+<%-- Checkboxes at the compact density: Marble draws an 18px box with a 2px border and 2px corners, sized
+     for its 40px controls. Here: 16px, a 1px border in the outline color (3.4:1 on white, WCAG 1.4.11)
+     and 4px corners. The tick, focus ring and 28px hover circle stay Marble's (the circle follows
+     --zk-control-height; the inner box stays 14px). --%>
+:is(.desktop-tabpanel, .desktop-home-tabpanel, .global-search-box) {
+	--zk-checkbox-radius: 4px;
+	--zk-checkbox-border-color: var(--zk-color-outline);
+}
+:is(.desktop-tabpanel, .desktop-home-tabpanel, .global-search-box) .z-checkbox-mold {
+	width: 16px;
+	min-width: 16px;
+	height: 16px;
+	border-width: 1px;
+}
+:is(.desktop-tabpanel, .desktop-home-tabpanel, .global-search-box) .z-checkbox > input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+}
+:is(.desktop-tabpanel, .desktop-home-tabpanel, .global-search-box) .z-checkbox {
+	align-items: center;
+}
 <%-- window tab strip sits outside the tab panels --%>
 .desktop-tabbox {
 	--zk-tab-height: 36px;

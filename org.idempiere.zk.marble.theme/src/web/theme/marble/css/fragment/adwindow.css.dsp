@@ -244,11 +244,6 @@
 .z-vlayout-inner:has(> .adtab-grid) ~ .z-vlayout-inner > .z-div > .z-paging .z-paging-info {
 	right: var(--zk-window-gutter);
 }
-.adtab-grid .z-checkbox > input[type="checkbox"] {
-	font-size: var(--zk-icon-size-sm);
-	height: 14px;
-	width: 14px;
-}
 .adtab-grid > .z-grid-header > table > tbody > tr.z-columns > th.z-column > .z-column-content {
 	text-overflow: ellipsis;	
 }
