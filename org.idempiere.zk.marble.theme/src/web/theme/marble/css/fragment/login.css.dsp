@@ -321,6 +321,9 @@ td.login-label.form-label-above-input:has(> .z-a) {
 		flex: 1;
 		width: auto !important;
 	}
+	.login-box .login-field .z-datebox-button {
+		flex: 0 0 32px;
+	}
 	.login-box-body td.login-label > .z-a {
 		margin-bottom: 6px;
 		font-size: var(--zk-typescale-body-medium-size);
