@@ -70,6 +70,10 @@
          version="0.0.0"/>
 
    <plugin
+         id="portlet-api"
+         version="0.0.0"/>
+
+   <plugin
          id="org.apache.commons.commons-fileupload2-core"
          version="0.0.0"/>
 
