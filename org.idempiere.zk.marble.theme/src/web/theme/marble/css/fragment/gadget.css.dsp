@@ -158,20 +158,10 @@
 .recentitems-box .z-toolbar-start {
 	float: right;
 }
-.recentitems-box A.trash-toolbarbutton {
-	display: inline-block;
-	padding: 2px var(--zk-spacing-3);
-	border: none;
-}
 .recentitems-box .z-toolbar .z-toolbar-content {
 	display: inline-flex;
 	align-items: center;
 }
-.recentitems-box .trash-font-icon {
-	font-family: var(--zk-icon-font-family);
-	font-size: var(--zk-icon-size-xs);
-}
-
 <%-- embedded report content --%>
 .dashboard-report-iframe {
 	min-height:300px; 
@@ -577,4 +567,31 @@
 	width: var(--zk-icon-size-md);
 	margin-right: var(--zk-spacing-2);
 	font-size: var(--zk-icon-size-md);
+}
+
+<%-- Gadget toolbars (Favorites, Recent Items, Activities, Running Jobs, Calendar): icon-only buttons as
+     one square of the gadget item height, with the button radius instead of a full circle on hover.
+     The Recent Items trash is a drop target (a label), so it only gets the same box. --%>
+.dashboard-widget .z-toolbar .z-toolbarbutton,
+.dashboard-widget .z-toolbar .trash-font-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--zk-gadget-item-height);
+	min-width: 0;
+	min-height: 0;
+	height: var(--zk-gadget-item-height);
+	padding: 0;
+	border-radius: var(--zk-shape-button);
+	vertical-align: middle;
+}
+.dashboard-widget .z-toolbar .z-toolbarbutton [class*="z-icon-"],
+.dashboard-widget .z-toolbar .trash-font-icon {
+	font-size: var(--zk-icon-size-md);
+}
+<%-- the calendar's icon button sits next to its 24px text buttons --%>
+.dashboard-widget .calendar-toolbar .z-toolbarbutton {
+	width: var(--zk-spacing-6);
+	height: var(--zk-spacing-6);
 }
