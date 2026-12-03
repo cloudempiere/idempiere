@@ -32,6 +32,8 @@ import java.util.List;
 import java.util.logging.Level;
 
 import org.adempiere.webui.apps.graph.WPerformanceIndicator.Options;
+import org.adempiere.webui.component.Column;
+import org.adempiere.webui.component.Columns;
 import org.adempiere.webui.component.Grid;
 import org.adempiere.webui.component.Panel;
 import org.adempiere.webui.component.Row;
@@ -94,7 +96,10 @@ public class WPAPanel extends Panel implements EventListener<Event>
 	
 	/**	Logger	*/
 	private static final CLogger log = CLogger.getCLogger (WPAPanel.class);
-	
+
+	/** Number of performance indicators per row */
+	private static final int COLUMNS = 2;
+
 	/**
 	 * Layout panel and render charts
 	 * @param options 
@@ -106,6 +111,17 @@ public class WPAPanel extends Panel implements EventListener<Event>
 		appendChild(grid);
 		grid.makeNoStrip();
 
+		// Explicit equal-width columns: without them the ZK 11 grid (fixed table layout)
+		// gives the first cell almost all the width and collapses the second one
+		Columns columns = new Columns();
+		grid.appendChild(columns);
+		for (int c = 0; c < COLUMNS; c++)
+		{
+			Column column = new Column();
+			column.setWidth((100 / COLUMNS) + "%");
+			columns.appendChild(column);
+		}
+
 		Rows rows = new Rows();
 		grid.appendChild(rows);
 
@@ -113,7 +129,7 @@ public class WPAPanel extends Panel implements EventListener<Event>
 		List<WPerformanceIndicator> list = new ArrayList<>();
 		for (int i = 0; i < m_goals.length; i++)
 		{
-			if (row == null || i % 2 == 0)
+			if (row == null || i % COLUMNS == 0)
 			{
 				row = new Row();
 				rows.appendChild(row);

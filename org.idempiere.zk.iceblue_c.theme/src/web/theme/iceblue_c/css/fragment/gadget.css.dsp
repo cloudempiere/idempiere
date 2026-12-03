@@ -264,6 +264,41 @@
 .activities-box .z-button {
 	text-align: left;
 }
+<%-- document status row: the name has no separator of its own; ": " before the count, as before
+     (a non-breaking space, so a flex row keeps it) --%>
+.activities-box.gadget-list-item > .z-label:first-child:not(:only-child)::after {
+	content: ":\00a0";
+}
+
+<%-- list gadgets (Recent Items, Views, document status rows) share one item markup (GadgetList):
+     <a class="gadget-list-item"><i class="z-icon-..."></i>Label</a>. A document status row is a grid
+     row and keeps the activities rules. --%>
+.gadget-list {
+	display: flex;
+	flex-direction: column;
+}
+a.gadget-list-item {
+	display: flex;
+	align-items: center;
+	column-gap: 6px;
+	padding: 2px 14px 2px 18px;
+	line-height: 24px;
+	color: var(--zk-gadget-recent-item-text-color);
+	text-decoration: none;
+}
+a.gadget-list-item:hover {
+	background: var(--zk-gadget-recent-item-hover-background-color);
+	text-decoration: none;
+}
+a.gadget-list-item > [class*="z-icon-"],
+a.gadget-list-item > img {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	font-size: 12px;
+	line-height: 16px;
+	text-align: center;
+}
 
 <%-- performance indicator --%>
 .performance-indicator {

@@ -192,6 +192,46 @@
 .activities-box .z-button {
 	text-align: left;
 }
+<%-- document status row: the name has no separator of its own; ": " before the count, as before
+     (a non-breaking space, so a flex row keeps it) --%>
+.activities-box.gadget-list-item > .z-label:first-child:not(:only-child)::after {
+	content: ":\00a0";
+}
+
+<%-- list gadgets (Recent Items, Views, document status rows) share one item markup (GadgetList):
+     <a class="gadget-list-item"><i class="z-icon-..."></i>Label</a>. A document status row is a grid
+     row and keeps the activities rules. --%>
+.gadget-list {
+	display: flex;
+	flex-direction: column;
+}
+a.gadget-list-item {
+	display: flex;
+	align-items: center;
+	column-gap: 4px;
+	padding: 2px 8px;
+	line-height: 20px;
+	color: #333;
+	text-decoration: none;
+}
+a.gadget-list-item:hover {
+	background-color: #E8F0FA;
+	text-decoration: none;
+}
+<%-- icons at the Favorites size (the menu rule makes .menu-href icons larger, so Recent Items and
+     Views match); a box as wide as the widest glyph lines the labels up --%>
+a.gadget-list-item > [class*="z-icon-"] {
+	flex: none;
+	min-width: 20px;
+	padding: 0;
+	font-size: larger;
+	text-align: center;
+}
+a.gadget-list-item > img {
+	flex: none;
+	width: 16px;
+	height: 16px;
+}
 
 .recentitems-box .z-toolbar, .favourites-box .z-toolbar {
 	margin-top: 1px;

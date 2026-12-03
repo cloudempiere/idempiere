@@ -45,6 +45,7 @@ import org.zkoss.zul.theme.Themes;
  * <li>zkTheme: name of the ZK theme to use (mandatory)</li>
  * <li>toolbarButtonSize: value for {@link ITheme#ZK_TOOLBAR_BUTTON_SIZE}, default 24</li>
  * <li>useCSSForWindowSize: value for {@link ITheme#USE_CSS_FOR_WINDOW_SIZE}, default Y</li>
+ * <li>loginLabelAboveInput: value for {@link ITheme#LOGIN_LABEL_ABOVE_INPUT}, default N</li>
  * </ul>
  * The optional arguments let a custom theme with other values use this initiator instead of a zscript.<br/>
  * {@link ITheme#USE_FONT_ICON_FOR_IMAGE} is set from the SysConfig {@link MSysConfig#ZK_THEME_USE_FONT_ICON_FOR_IMAGE}.<br/>
@@ -60,11 +61,15 @@ public class ThemePreferenceInitiator implements Initiator {
 	public static final String ARG_TOOLBAR_BUTTON_SIZE = "toolbarButtonSize";
 	/** Argument: use CSS for window size (Y/N) */
 	public static final String ARG_USE_CSS_FOR_WINDOW_SIZE = "useCSSForWindowSize";
+	/** Argument: show the login labels above the fields at every width (Y/N) */
+	public static final String ARG_LOGIN_LABEL_ABOVE_INPUT = "loginLabelAboveInput";
 
 	/** Default toolbar button size */
 	private static final String DEFAULT_TOOLBAR_BUTTON_SIZE = "24";
 	/** Default for use CSS for window size */
 	private static final String DEFAULT_USE_CSS_FOR_WINDOW_SIZE = "Y";
+	/** Default for login labels above the fields */
+	private static final String DEFAULT_LOGIN_LABEL_ABOVE_INPUT = "N";
 
 	/**
 	 * Default constructor
@@ -83,6 +88,7 @@ public class ThemePreferenceInitiator implements Initiator {
 
 		Env.setContext(Env.getCtx(), ITheme.ZK_TOOLBAR_BUTTON_SIZE, getArgument(args, ARG_TOOLBAR_BUTTON_SIZE, DEFAULT_TOOLBAR_BUTTON_SIZE));
 		Env.setContext(Env.getCtx(), ITheme.USE_CSS_FOR_WINDOW_SIZE, getArgument(args, ARG_USE_CSS_FOR_WINDOW_SIZE, DEFAULT_USE_CSS_FOR_WINDOW_SIZE));
+		Env.setContext(Env.getCtx(), ITheme.LOGIN_LABEL_ABOVE_INPUT, getArgument(args, ARG_LOGIN_LABEL_ABOVE_INPUT, DEFAULT_LOGIN_LABEL_ABOVE_INPUT));
 		Env.setContext(Env.getCtx(), ITheme.USE_FONT_ICON_FOR_IMAGE, MSysConfig.getBooleanValue(MSysConfig.ZK_THEME_USE_FONT_ICON_FOR_IMAGE, false));
 
 		Execution execution = Executions.getCurrent();

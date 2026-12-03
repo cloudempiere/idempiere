@@ -57,4 +57,7 @@ public interface ITheme {
 	public static final String USE_FONT_ICON_FOR_IMAGE = "#THEME_USE_FONT_ICON_FOR_IMAGE";
 	
 	public static final String ZK_TOOLBAR_BUTTON_SIZE = "#ZK_Toolbar_Button_Size";
+	
+	/** Context: Y to show the login panel labels above the fields at every screen width */
+	public static final String LOGIN_LABEL_ABOVE_INPUT = "#THEME_LOGIN_LABEL_ABOVE_INPUT";
 }

@@ -194,7 +194,7 @@ public class BreadCrumb extends Div implements EventListener<Event> {
 				symbol.setValue(" > ");
 				layout.appendChild(symbol);
 			}
-			pathLabel.setStyle("font-weight: bold");
+			pathLabel.setSclass("adwindow-breadcrumb-current");
 			layout.appendChild(pathLabel);
 		}
 	}
@@ -219,7 +219,7 @@ public class BreadCrumb extends Div implements EventListener<Event> {
 	public void addLinks(LinkedHashMap<String, String> links) {
 		this.links = links;
 		final Label pathLabel = (Label) layout.getChildren().get(layout.getChildren().size()-1);
-		pathLabel.setStyle("cursor: pointer; font-weight: bold; padding-right: 10px;");
+		pathLabel.setStyle("cursor: pointer; padding-right: 10px;");
 		EventListener<Event> listener = new EventListener<Event>() {
 			@Override
 			public void onEvent(Event event) throws Exception {
@@ -311,7 +311,7 @@ public class BreadCrumb extends Div implements EventListener<Event> {
 		pathLabel.addEventListener(Events.ON_MOUSE_OUT, listener);
 		pathLabel.addEventListener(ON_MOUSE_OVER_ECHO_EVENT, listener);
 		if (ThemeManager.isUseFontIconForImage()) {
-			pathLabel.setSclass("adwindow-breadcrumb-menu");
+			pathLabel.setSclass("adwindow-breadcrumb-current adwindow-breadcrumb-menu");
 		} else {
 			String imageUrl = Executions.getCurrent().encodeURL(ThemeManager.getThemeResource("images/downarrow.png"));		
 			ZkCssHelper.appendStyle(pathLabel, "background: transparent url('" + imageUrl + "') no-repeat right center");
