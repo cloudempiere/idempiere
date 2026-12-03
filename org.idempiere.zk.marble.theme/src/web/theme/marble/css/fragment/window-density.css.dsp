@@ -3,7 +3,9 @@
      (org.zkoss.theme.marble.density) applies to the whole page and also widens the side panels.
      Here the density tokens are restated for the center tabs only. The aliases are resolved
      where they are declared ([data-density] on <html>), so they are restated as well. --%>
-.desktop-tabpanel {
+<%-- also the header global search (bandbox and its popup carry .global-search-box) --%>
+.desktop-tabpanel,
+.global-search-box {
 	--zk-control-height-xs: 22px;
 	--zk-control-height-sm: 24px;
 	--zk-control-height-md: 28px;
@@ -43,10 +45,12 @@
 }
 <%-- Marble toolbar buttons are a fixed 36px (not a density token) --%>
 .desktop-tabpanel .z-toolbarbutton,
-.desktop-tabpanel .z-toolbar-content {
+.desktop-tabpanel .z-toolbar-content,
+.global-search-box .z-toolbarbutton {
 	min-height: var(--zk-icon-button-size);
 }
-.desktop-tabpanel .z-toolbarbutton {
+.desktop-tabpanel .z-toolbarbutton,
+.global-search-box .z-toolbarbutton {
 	min-width: var(--zk-icon-button-size);
 	height: var(--zk-icon-button-size);
 }
@@ -70,6 +74,32 @@
 }
 .window-container-toolbar-btn.z-toolbarbutton {
 	min-width: 28px;
+	min-height: 28px;
+	height: 28px;
+}
+
+<%-- global search popup: one level of padding, not 8px + 16px --%>
+.z-bandbox-popup.global-search-box {
+	padding: 4px;
+}
+.z-bandbox-popup.global-search-box > .z-bandpopup {
+	padding: 8px;
+}
+<%-- global search results: small row buttons, no column dividers --%>
+.global-search-box .z-listcell .z-toolbarbutton {
+	min-width: 24px;
+	min-height: 24px;
+	height: 24px;
+}
+.global-search-box .z-listcell {
+	border-left: none;
+	padding: 0px 2px;
+}
+.global-search-box .z-listcell-content {
+	vertical-align: middle;
+}
+<%-- header: the menu tree button next to the search box gets the same height --%>
+.desktop-header-left .z-button.btn-small {
 	min-height: 28px;
 	height: 28px;
 }
