@@ -147,3 +147,24 @@
     width: 0px;
   }
 }
+
+<%-- Marble styles a toolbar in a borderlayout north region as a blue app bar (white icons, title-size labels).
+     iDempiere uses such toolbars as plain tool rows (Find, Attachment, Workflow Editor): keep them plain --%>
+.z-north .z-toolbar {
+	background-color: var(--zk-toolbar-bg);
+	color: inherit;
+	border-bottom: 1px solid var(--zk-toolbar-border-color);
+}
+.z-north .z-toolbar .z-toolbarbutton,
+.z-north .z-toolbar .z-menubar .z-menu-content {
+	color: var(--zk-toolbar-button-text-color);
+}
+.z-north .z-toolbar .z-toolbarbutton::before {
+	background-color: currentColor;
+}
+.z-north .z-toolbar .z-span,
+.z-north .z-toolbar .z-label {
+	color: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+}
