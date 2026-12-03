@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?init class="org.adempiere.webui.theme.ThemePreferenceInitiator" zkTheme="marble"?>
+<?init class="org.adempiere.webui.theme.ThemePreferenceInitiator" zkTheme="marble" loginLabelAboveInput="Y"?>
 <zk>
 <script defer="true">
 <![CDATA[

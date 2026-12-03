@@ -9,13 +9,8 @@ Copyright (C) 2009 Idalica Corporation
 	var isLoginInfoShown = Adempiere.isLoginInfoShown();
 	var isVersionShown = Adempiere.isVersionShown();
 </zscript>
-<div style="margin: 5px;">
-	<hlayout use="org.adempiere.webui.component.FlexHlayout" align="center">
-		<a href="https://www.idempiere.org" target="_blank"><image src="~./theme/marble/images/login-logo.png" style="height: 85px;"/></a>
-		<div style="margin-left: 15px; margin-right: 5px;">
-			<label multiline="true" value="iDempiere 14 Dev Build Online Demonstration" if="${isVersionShown == true}"
-				style="font-family: var(--zk-base-title-font-family); color: var(--zk-color-primary); font-size: var(--zk-typescale-title-medium-size); font-weight: var(--zk-font-weight-semibold);" />
-		</div>	
-	</hlayout>
+<div>
+	<label multiline="true" value="iDempiere 14 Dev Build Online Demonstration" if="${isVersionShown == true}"
+		sclass="login-vendor-title" />
 </div>
 </zk>
