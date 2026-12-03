@@ -294,6 +294,11 @@
 	justify-content: center;
 	align-items: center;
 }
+.performance-indicator-title,
+.performance-indicator-title .z-label {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
 .performance-panel .z-grid {
 	border: none;
 	margin:0px; 
