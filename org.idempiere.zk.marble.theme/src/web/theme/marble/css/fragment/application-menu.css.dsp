@@ -19,23 +19,9 @@
 	width: 16px;
 	height: 16px;
 }
-.menu-href-newbtn {
-	height: 17px;
-	line-height: 10px;
-	padding: 1px 1px;
-	padding-bottom: 2px;
-	padding-left: 2px;
-	margin-bottom: 2px;
-}
 .menu-href-newbtn img {
-	width: 10px;
-	height: 10px;
-}
-.menu-href-newbtn .z-toolbarbutton-content {
-	height: 10px;
-	width: 10px;
-	display: inline-block;
-	line-height: 10px;
+	width: var(--zk-icon-size-xs);
+	height: var(--zk-icon-size-xs);
 }
 .menu-href [class^="z-icon-"] {
 	font-size: var(--zk-icon-size-md);
@@ -50,11 +36,25 @@
 	font-size: var(--zk-icon-size-xs);
 	color: var(--zk-appmenu-link-color);
 }
-.menu-href-newbtn.z-toolbarbutton,
-.menu-href-newbtn.z-toolbarbutton .z-toolbarbutton-content {
-	justify-content: center;
-	align-items: center;
+<%-- New record button after a window in the menu tree: one small square control that fits the
+     20px tree row (Marble's toolbar button minimum is 36px, which made those rows 39px high) --%>
+.menu-href-newbtn.z-toolbarbutton {
 	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--zk-spacing-5);
+	min-width: 0;
+	height: var(--zk-spacing-5);
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border-radius: var(--zk-shape-button);
+}
+.menu-href-newbtn.z-toolbarbutton .z-toolbarbutton-content {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 }
 .link {
 	cursor:pointer;
@@ -190,7 +190,7 @@
 .global-search-tabpanel .z-listitem.z-listbox-odd {
 	background-color: var(--zk-list-stripe-background-color);
 }
-.global-search-tabpanel .z-listcell {
+.global-search-tabpanel .z-listitem > .z-listcell {
 	height: var(--zk-list-item-height);
 	padding: 0;
 	border: 0;

@@ -78,12 +78,20 @@
 	height: 28px;
 }
 
-<%-- global search popup: one level of padding, not 8px + 16px --%>
+<%-- global search popup: one level of padding (was 4px + 8px + 16px around the list) --%>
 .z-bandbox-popup.global-search-box {
-	padding: 4px;
+	padding: 0;
 }
 .z-bandbox-popup.global-search-box > .z-bandpopup {
-	padding: 8px;
+	padding: var(--zk-spacing-2);
+}
+<%-- no frame around the tab content: its 1px border made the panels 1px too small for the tab,
+     which gave them a second, nearly empty scrollbar next to the list's own --%>
+.global-search-box .z-tabpanels {
+	border: 0;
+}
+.global-search-box .global-search-tabpanel.z-tabpanel {
+	padding: var(--zk-spacing-2) 0 0;
 }
 <%-- header: the menu tree button next to the search box gets the same height --%>
 .desktop-header-left .z-button.btn-small {
