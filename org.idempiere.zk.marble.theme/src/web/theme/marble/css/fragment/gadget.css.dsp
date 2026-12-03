@@ -585,3 +585,27 @@
 .dashboard-widget .z-calendars-month-header th.z-calendars-day-of-week {
 	color: var(--zk-color-on-surface-variant);
 }
+<%-- Marble: Views gadget as a compact link list: 24px rows, no layout spacing, long names wrap
+     instead of overflowing the gadget (horizontal scrollbar) --%>
+<%-- the 5px spacing is an inline style written by the vlayout --%>
+.dashboard-widget .views-box .z-vlayout-inner {
+	padding-bottom: 0px !important;
+}
+.dashboard-widget .views-box .z-toolbarbutton {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 24px;
+	height: auto;
+	padding: 2px 4px;
+	white-space: normal;
+}
+.dashboard-widget .views-box .z-toolbarbutton-content {
+	min-width: 0px;
+	white-space: normal;
+	text-align: left;
+	line-height: 20px;
+	flex: 0 1 auto;
+}
+.dashboard-widget .views-box .z-toolbarbutton-content > [class*="z-icon-"] {
+	flex: 0 0 auto;
+}
