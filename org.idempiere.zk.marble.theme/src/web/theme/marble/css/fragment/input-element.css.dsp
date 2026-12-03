@@ -1,3 +1,4 @@
+<%@ taglib uri="http://www.zkoss.org/dsp/web/core" prefix="c" %>
 <%-- Attachment Item --%>
 .z-attachment-item {
 	border: 1px solid var(--zk-input-element-attachment-border-color);
@@ -125,3 +126,29 @@ input[type="checkbox"]:focus {
 .z-checkbox-disabled > input[type="checkbox"] {
 	pointer-events: none;
 } 
+<%-- Marble: native selects (base-select) show a plain triangle; use the chevron of the other dropdowns --%>
+.z-select::picker-icon {
+	content: '';
+	width: 16px;
+	height: 16px;
+	background-color: currentColor;
+	-webkit-mask: url(${c:encodeURL('~./zul/img/icons/chevron-down.svg')}) center / contain no-repeat;
+	mask: url(${c:encodeURL('~./zul/img/icons/chevron-down.svg')}) center / contain no-repeat;
+}
+<%-- Marble: a checkbox keeps a 48px touch area, clipped to "[" in narrow grid selection columns --%>
+.z-grid td .z-checkbox:has(> .z-checkbox-content:empty) > .z-checkbox-mold,
+.z-grid th .z-checkbox:has(> .z-checkbox-content:empty) > .z-checkbox-mold,
+.z-listbox td .z-checkbox:has(> .z-checkbox-content:empty) > .z-checkbox-mold,
+.z-listbox th .z-checkbox:has(> .z-checkbox-content:empty) > .z-checkbox-mold {
+	margin-left: 0px;
+	margin-right: 0px;
+}
+.z-grid td .z-checkbox-content:empty,
+.z-grid th .z-checkbox-content:empty,
+.z-listbox td .z-checkbox-content:empty,
+.z-listbox th .z-checkbox-content:empty {
+	display: none;
+}
+.desktop-tabpanel .z-select {
+	min-height: var(--zk-input-height);
+}
