@@ -351,6 +351,8 @@ table.z-vbox > tbody > tr > td > table {
 
 <c:include page="fragment/window-size.css.dsp" />
 
+<c:include page="fragment/window-density.css.dsp" />
+
 <c:include page="fragment/font-icons.css.dsp" />
 
 <c:include page="fragment/keikai.css.dsp" />

@@ -1,0 +1,57 @@
+<%-- Marble: denser windows (forms, grids, info windows, processes) for data-entry work.
+     Marble's default control height is 40px (iceblue_c: 24px); its built-in compact density
+     (org.zkoss.theme.marble.density) applies to the whole page and also widens the side panels.
+     Here the density tokens are restated for the center tabs only. The aliases are resolved
+     where they are declared ([data-density] on <html>), so they are restated as well. --%>
+.desktop-tabpanel {
+	--zk-control-height-xs: 22px;
+	--zk-control-height-sm: 24px;
+	--zk-control-height-md: 28px;
+	--zk-control-height-lg: 36px;
+	--zk-control-height-xl: 40px;
+
+	--zk-control-height:         var(--zk-control-height-md);
+	--zk-input-height:           var(--zk-control-height-md);
+	--zk-button-height:          var(--zk-control-height-md);
+	--zk-button-height-sm:       var(--zk-control-height-xs);
+	--zk-button-height-lg:       calc(var(--zk-control-height-lg) - 2px);
+	--zk-icon-button-size:       var(--zk-control-height-md);
+	--zk-toolbar-height:         var(--zk-control-height-lg);
+	--zk-menubar-height:         var(--zk-control-height-lg);
+	--zk-menuitem-height:        var(--zk-control-height-md);
+	--zk-tab-height:             var(--zk-control-height-lg);
+	--zk-window-header-height:   var(--zk-control-height-xl);
+	--zk-panel-header-height:    var(--zk-control-height-lg);
+	--zk-groupbox-header-height: var(--zk-control-height-lg);
+	--zk-notification-height:    var(--zk-control-height-lg);
+	--zk-paging-control-size:    var(--zk-control-height-sm);
+	--zk-carousel-arrow-size:    var(--zk-control-height-sm);
+
+	--zk-input-button-width:     28px;
+	--zk-header-padding-y:       6px;
+	--zk-grid-cell-padding:      4px 8px;
+	--zk-grid-detail-padding:    4px;
+	--zk-listbox-cell-padding:   4px 8px;
+	--zk-tree-cell-padding:      4px 8px;
+	--zk-tree-header-padding:    4px 8px;
+	--zk-group-padding-y:        4px;
+	--zk-group-padding-x:        8px;
+}
+<%-- window tab strip sits outside the tab panels --%>
+.desktop-tabbox {
+	--zk-tab-height: 36px;
+}
+<%-- Marble toolbar buttons are a fixed 36px (not a density token) --%>
+.desktop-tabpanel .z-toolbarbutton,
+.desktop-tabpanel .z-toolbar-content {
+	min-height: var(--zk-icon-button-size);
+}
+.desktop-tabpanel .z-toolbarbutton {
+	min-width: var(--zk-icon-button-size);
+	height: var(--zk-icon-button-size);
+}
+<%-- Marble text areas have min-height 80px; let the field's rows decide, as in iceblue_c --%>
+.desktop-tabpanel textarea.z-textbox {
+	min-height: 0px;
+	padding: 4px 8px;
+}
