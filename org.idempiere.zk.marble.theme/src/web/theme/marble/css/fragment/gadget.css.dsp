@@ -573,6 +573,13 @@
 .dashboard-widget .gadget-list-item > .z-label {
 	white-space: pre-wrap;
 }
+<%-- the count (second label) at the right end of the row, in one column for all rows --%>
+.dashboard-widget .gadget-list-item > .z-label + .z-label {
+	flex: none;
+	margin-left: auto;
+	padding-left: var(--zk-spacing-3);
+	font-variant-numeric: tabular-nums;
+}
 <%-- Favorites is a tree (folders, drag and drop); icon and label are set like a list item. The tree writes
      a space between them; as a flex item the label drops it, so the gap alone sets the distance --%>
 .fav-tree-panel .z-treecell-text {
