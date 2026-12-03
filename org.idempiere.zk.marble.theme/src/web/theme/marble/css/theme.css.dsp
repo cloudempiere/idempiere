@@ -47,6 +47,27 @@
 	     (.70, above Marble's .60 on-surface-variant, which stays for placeholders); disabled = state-disabled-opacity (.38) --%>
 	--zk-text-secondary-color: rgba(0, 0, 0, 0.70);
 
+	<%-- Marble: one selection colour for chosen items in lists, trees and dropdowns: the brand primary at 12%,
+	     as Marble's own nav items. Marble's default secondary-container is a muted grey-blue that does not follow
+	     the brand. Opaque mix, so hover on a selected item does not stack. The grid's current-row yellow is a
+	     different state (the record being edited) and stays. --%>
+	--zk-selection-bg: color-mix(in srgb, var(--zk-color-primary) 12%, var(--zk-color-surface));
+	--zk-selection-fg: var(--zk-color-on-surface);
+	--zk-combobox-selected-bg: var(--zk-selection-bg);
+	--zk-combobox-selected-fg: var(--zk-selection-fg);
+	--zk-listbox-selected-bg: var(--zk-selection-bg);
+	--zk-listbox-selected-fg: var(--zk-selection-fg);
+	--zk-tree-selected-bg: var(--zk-selection-bg);
+	--zk-tree-selected-fg: var(--zk-selection-fg);
+	--zk-searchbox-selected-bg: var(--zk-selection-bg);
+	--zk-searchbox-selected-fg: var(--zk-selection-fg);
+	--zk-chosenbox-item-focus-bg: var(--zk-selection-bg);
+	--zk-biglistbox-row-selected-bg: var(--zk-selection-bg);
+	--zk-biglistbox-row-selected-fg: var(--zk-selection-fg);
+
+	<%-- Marble: list item height, the same 32px as a grid row (compact density inside iDempiere screens) --%>
+	--zk-list-item-height: 32px;
+
 	<%-- Marble: font weight tokens; three text weights (regular, medium, semibold) plus light for icon glyphs --%>
 	--zk-font-weight-light: 300;
 	--zk-font-weight-regular: 400;

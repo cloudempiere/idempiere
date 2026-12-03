@@ -31,8 +31,10 @@
 .z-combobox-text-disabled {
 	background-color: var(--zk-input-element-combobox-text-disabled-background-color) !important;
 }
+<%-- Marble: dropdown items at the list item height (Marble's 36px menu rows were taller than grid rows) --%>
 .z-comboitem {
-	min-height:14px;
+	min-height: var(--zk-list-item-height);
+	padding-block: 0;
 }
 <%-- highlight focus form element --%>
 input:focus, textarea:focus, .z-combobox-input:focus, z-datebox-input:focus, select:focus {
@@ -63,7 +65,7 @@ input:focus, textarea:focus, .z-combobox-input:focus, z-datebox-input:focus, sel
 
 <%-- workaround for http://jira.idempiere.com/browse/IDEMPIERE-692 --%>
 .z-combobox-popup {
-	max-height: 200px;
+	max-height: calc(7.5 * var(--zk-list-item-height)); <%-- 7 rows and a half: the cut row shows the list scrolls --%>
 }
 
 <%-- datebox --%>
