@@ -441,3 +441,11 @@
 .dashboard-widget .z-row-inner {
 	border-top: none;
 }
+
+<%-- Marble: grid cells are nowrap + overflow hidden, which cut dashboard gadget text; wrap it like iceblue_c --%>
+.dashboard-widget .z-row-inner,
+.dashboard-widget .z-row-content,
+.dashboard-widget .z-row-content .z-label {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
