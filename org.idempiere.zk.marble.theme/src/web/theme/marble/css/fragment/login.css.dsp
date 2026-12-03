@@ -1,3 +1,4 @@
+<%@ taglib uri="http://www.zkoss.org/dsp/web/core" prefix="c" %>
 .login-window {
 	background-color: var(--zk-login-window-background-color);
 }
@@ -175,6 +176,45 @@
 	margin: 4px 0;
 }
 
+/* Password field with the show/hide button over its right edge (LoginPanel btnShowPassword) */
+.login-password-field {
+	white-space: nowrap;
+}
+.login-password-field input.z-textbox {
+	padding-right: 36px;
+}
+.login-show-password.z-button {
+	width: 32px;
+	min-width: 32px;
+	height: 32px;
+	margin-left: -34px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--zk-color-on-surface-variant);
+	vertical-align: middle;
+}
+.login-show-password.z-button > [class*="z-icon-"] {
+	color: var(--zk-color-on-surface-variant);
+	font-size: var(--zk-icon-size-md);
+}
+/* iceblue_c's icon font calls the crossed eye eye-slash; Marble draws it with Lucide's eye-off */
+.z-icon-eye-slash {
+	--_icon: url(${c:encodeURL('~./zul/img/icons/eye-off.svg')});
+}
+.login-show-password.z-button:hover,
+.login-show-password.z-button:focus-visible {
+	background: color-mix(in srgb, var(--zk-color-on-surface) 8%, transparent);
+}
+
+/* Reset link on the password label row when labels are above the fields */
+td.login-label.form-label-above-input:has(> .z-a) {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+}
+
 /* Mobile sign-in, after the iDempiere UI/UX Figma prototype ("Mobile — Sign in").
    Theme only: a single white column, full-width fields and button, compact checkboxes.
    Fields are 44px high (touch target) with 16px text, so iOS does not zoom in on focus. */
@@ -280,6 +320,19 @@
 	.login-box .login-field .z-datebox-input {
 		flex: 1;
 		width: auto !important;
+	}
+	.login-box-body td.login-label > .z-a {
+		margin-bottom: 6px;
+		font-size: var(--zk-typescale-body-medium-size);
+	}
+	.login-box .login-field.login-password-field input.z-textbox {
+		padding-right: 44px;
+	}
+	.login-box .login-show-password.z-button {
+		width: 40px;
+		min-width: 40px;
+		height: 40px;
+		margin-left: -42px;
 	}
 	/* both checkboxes on one line */
 	.login-box-body > tbody {
