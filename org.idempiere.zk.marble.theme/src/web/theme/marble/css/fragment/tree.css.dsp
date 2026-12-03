@@ -21,6 +21,11 @@
 .z-treecell-text {
 	margin-left: 0px;
 }
+<%-- Marble: menu/favorite links in trees were plain black --%>
+.z-treecell-content > .menu-href.z-a,
+.z-treecell-content .z-treecell-text {
+	color: var(--zk-tree-cell-text-color);
+}
 
 div.z-treefooter-content, div.z-treecell-content, div.z-treecol-content, 
 tr.z-treerow, tr.z-treerow a, tr.z-treerow a:visited {

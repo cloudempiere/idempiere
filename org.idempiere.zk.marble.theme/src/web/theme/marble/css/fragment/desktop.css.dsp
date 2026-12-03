@@ -89,12 +89,12 @@
 	margin-right: 8px;
 	border-radius: 6px;
 	cursor: pointer;
-	color: #64748b;
+	color: var(--zk-color-on-surface-variant);
 	transition: background-color 0.15s ease, color 0.15s ease;
 }
 .desktop-header-notification-btn:hover {
 	background-color: var(--zk-desktop-header-hover-background-color);
-	color: #0f172a;
+	color: var(--zk-color-on-surface);
 }
 .desktop-header-bell-icon {
 	font-size: 16px;
@@ -160,7 +160,7 @@
 .desktop-header-username {
 	font-size: 12px;
 	font-weight: 600;
-	color: #1e293b;
+	color: var(--zk-color-on-surface);
 	line-height: 14px;
 	white-space: nowrap;
 	overflow: hidden;
@@ -168,7 +168,7 @@
 }
 .desktop-header-usersub {
 	font-size: 10px;
-	color: #64748b;
+	color: var(--zk-color-on-surface-variant);
 	line-height: 14px;
 	white-space: nowrap;
 	overflow: hidden;
@@ -176,7 +176,7 @@
 }
 .desktop-header-user-caret {
 	font-size: 12px;
-	color: #94a3b8;
+	color: var(--zk-color-on-surface-variant);
 }
 
 <%-- User Menu Popup --%>
@@ -222,15 +222,15 @@
 .user-menu-name {
 	font-size: 13px;
 	font-weight: 600;
-	color: #0f172a;
+	color: var(--zk-color-on-surface);
 }
 .user-menu-email {
 	font-size: 11px;
-	color: #64748b;
+	color: var(--zk-color-on-surface-variant);
 }
 .user-menu-org, .user-menu-warehouse, .user-menu-role {
 	font-size: 11px;
-	color: #64748b;
+	color: var(--zk-color-on-surface-variant);
 	margin-top: 2px;
 }
 .user-menu-separator.z-separator {
@@ -248,24 +248,24 @@
 	padding: 7px 10px !important;
 	border-radius: 6px !important;
 	font-size: 12px !important;
-	color: #334155 !important;
+	color: var(--zk-color-on-surface) !important;
 	text-align: left !important;
 	border: none !important;
 	transition: background-color 0.15s ease, color 0.15s ease;
 }
 .user-menu-item.z-toolbarbutton:hover {
 	background-color: #f1f5f9 !important;
-	color: #0f172a !important;
+	color: var(--zk-color-on-surface) !important;
 }
 .user-menu-item [class^="z-icon-"] {
 	font-size: 14px;
 	width: 20px;
 	text-align: center;
 	margin-right: 8px;
-	color: #64748b;
+	color: var(--zk-color-on-surface-variant);
 }
 .user-menu-item:hover [class^="z-icon-"] {
-	color: #0284c7;
+	color: var(--zk-color-primary);
 }
 .user-menu-logout.z-toolbarbutton {
 	color: #ef4444 !important;
@@ -316,7 +316,7 @@
 .notification-popup-title {
 	font-size: 13px;
 	font-weight: 600;
-	color: #0f172a;
+	color: var(--zk-color-on-surface);
 }
 .notification-item-row {
 	display: flex;
@@ -335,14 +335,14 @@
 	width: 22px;
 	text-align: center;
 	margin-right: 8px;
-	color: #64748b;
+	color: var(--zk-color-on-surface-variant);
 }
 .notification-item-row.has-unread .notification-item-icon {
-	color: #0284c7;
+	color: var(--zk-color-primary);
 }
 .notification-item-name {
 	font-size: 12px;
-	color: #334155;
+	color: var(--zk-color-on-surface);
 	flex-grow: 1;
 }
 .notification-item-badge {
@@ -354,15 +354,15 @@
 }
 .notification-item-badge.unread {
 	background-color: #e0f2fe;
-	color: #0369a1;
+	color: var(--zk-color-primary);
 }
 .notification-item-badge.zero {
 	background-color: #f1f5f9;
-	color: #94a3b8;
+	color: var(--zk-color-on-surface-variant);
 }
 .notification-empty-text {
 	font-size: 12px;
-	color: #64748b;
+	color: var(--zk-color-on-surface-variant);
 	display: flex;
 	align-items: center;
 	padding: 8px 10px;

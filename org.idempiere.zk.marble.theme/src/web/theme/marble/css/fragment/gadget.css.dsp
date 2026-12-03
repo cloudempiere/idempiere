@@ -568,3 +568,20 @@
 	color: var(--zk-color-on-surface-variant);
 	opacity: 0.6;
 }
+
+<%-- Marble: one text style in the Activities and Views gadgets. Views links had Marble's medium weight,
+     Activities labels a hard-coded black from Java (counts above zero stay red) --%>
+.dashboard-widget .views-box .z-toolbarbutton,
+.dashboard-widget .views-box .z-toolbarbutton-content {
+	font-weight: 400;
+}
+.dashboard-widget .activities-box .z-label[style*="color:#000000"] {
+	color: var(--zk-body-text-color) !important;
+}
+<%-- Marble: calendar add-on text on the Marble roles (it ships its own black / gray) --%>
+.dashboard-widget .z-calendars-month-date-cnt {
+	color: var(--zk-color-on-surface);
+}
+.dashboard-widget .z-calendars-month-header th.z-calendars-day-of-week {
+	color: var(--zk-color-on-surface-variant);
+}
