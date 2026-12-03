@@ -48,10 +48,32 @@
 .adtab-grid .z-checkbox-disabled > .z-checkbox-mold {
 	opacity: 1;
 }
+<%-- empty read-only checkboxes carry no information: quiet border (UX agenda W2) --%>
 .adtab-grid .z-checkbox-disabled.z-checkbox-off > .z-checkbox-mold {
-	border-color: var(--zk-color-on-surface-variant);
+	border-color: rgba(0, 0, 0, var(--zk-state-disabled-opacity));
 }
 .adtab-grid .z-checkbox-disabled.z-checkbox-on > .z-checkbox-mold {
 	background-color: var(--zk-color-primary);
 	border-color: transparent;
+}
+
+<%-- UX agenda (Linear IDW-18): grid and window readability --%>
+<%-- T5: column headers separate from data by weight --%>
+.z-column-content, .z-listheader-content {
+	font-weight: var(--zk-font-weight-semibold);
+}
+<%-- C5: a faint divider to follow a row across wide grids; inset shadow keeps the 32px row height --%>
+.adtab-grid tr.z-row > td.z-cell {
+	box-shadow: inset 0 -1px 0 var(--zk-grid-row-divider-color);
+}
+<%-- T6: digits line up in grids, lists and number/date inputs --%>
+.z-grid .z-cell, .z-listcell,
+.z-decimalbox, .z-intbox, .z-longbox, .z-numberbox-input, .z-datebox-input {
+	font-variant-numeric: tabular-nums;
+}
+<%-- C3 / W4: secondary text level for inactive tabs and status lines --%>
+.z-tab:not(.z-tab-selected) .z-tab-text,
+.desktop-tabpanel .adwindow-status,
+.desktop-header-usersub {
+	color: var(--zk-text-secondary-color);
 }

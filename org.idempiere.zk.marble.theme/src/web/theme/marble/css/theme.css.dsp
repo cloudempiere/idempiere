@@ -41,6 +41,11 @@
 	--zk-icon-size-lg: 20px;
 	--zk-icon-size-xl: 24px;
 	--zk-icon-size-xxl: 32px;
+	--zk-icon-size-toolbar: 18px; <%-- window toolbar: 18px glyphs in 28px buttons --%>
+
+	<%-- Marble: text levels. Primary = --zk-color-on-surface (.87); secondary for inactive tabs and status lines
+	     (.70, above Marble's .60 on-surface-variant, which stays for placeholders); disabled = state-disabled-opacity (.38) --%>
+	--zk-text-secondary-color: rgba(0, 0, 0, 0.70);
 
 	<%-- Marble: font weight tokens; three text weights (regular, medium, semibold) plus light for icon glyphs --%>
 	--zk-font-weight-light: 300;
@@ -163,8 +168,10 @@
 	--zk-gadget-help-popup-background-color: #1e293b;
 	--zk-gadget-help-popup-text-color: white;
 
-	--zk-grid-header-background-color: #e0f2ff;
-	--zk-grid-header-border-color: #ccc;
+	<%-- Marble: neutral grid header (Marble's surface-container is blue-tinted and competed with the yellow selected row) --%>
+	--zk-grid-header-background-color: #f4f5f7;
+	--zk-grid-header-border-color: var(--zk-color-outline-variant);
+	--zk-grid-row-divider-color: rgba(0, 0, 0, 0.08);
 	--zk-grid-row-indicator-color: var(--zk-body-text-color);
 	--zk-grid-highlight-background-color: #ffffcc;
 	--zk-grid-transparent-color: transparent;

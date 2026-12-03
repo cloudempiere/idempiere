@@ -102,13 +102,13 @@
 <%-- toolbar button with font icon --%>
 @media screen and (max-width: 767px) {
 	.font-icon-toolbar-button.toolbar-button [class^="z-icon-"] {
-		font-size: var(--zk-icon-size-md);
+		font-size: var(--zk-icon-size-toolbar);
 		color: inherit;
 	}
 }
 @media screen and (min-width: 768px) {
 	.font-icon-toolbar-button.toolbar-button [class^="z-icon-"] {
-		font-size: var(--zk-icon-size-md);
+		font-size: var(--zk-icon-size-toolbar);
 		color: inherit;
 	}
 }
