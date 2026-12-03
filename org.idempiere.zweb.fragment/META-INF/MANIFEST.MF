@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: ZK 11 OSGi headers for zweb
+Bundle-SymbolicName: org.idempiere.zweb.fragment
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: iDempiere.org
+Fragment-Host: zweb;bundle-version="[11.0.0,12.0.0)"
+Automatic-Module-Name: org.idempiere.zweb.fragment
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Export-Package: web.WEB-INF,web.WEB-INF.tld.web

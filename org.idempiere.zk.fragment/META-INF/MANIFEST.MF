@@ -1,0 +1,12 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: ZK 11 OSGi headers for zk
+Bundle-SymbolicName: org.idempiere.zk.fragment
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: iDempiere.org
+Fragment-Host: zk;bundle-version="[11.0.0,12.0.0)"
+Automatic-Module-Name: org.idempiere.zk.fragment
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Export-Package: web.WEB-INF.tld.zk
+Import-Package: org.apache.commons.fileupload2.javax;resolution:=optiona
+ l;version="[2.0.0,3.0.0)"

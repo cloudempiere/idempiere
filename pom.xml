@@ -45,6 +45,8 @@
 				<module>org.adempiere.ui</module>
 				<module>org.adempiere.ui.zk</module>
 				<module>javax.websocket-api.fragment</module>
+				<module>org.idempiere.zk.fragment</module>
+				<module>org.idempiere.zweb.fragment</module>
 				<module>org.apache.ecs</module>
 				<module>org.compiere.db.oracle.provider</module>
 				<module>org.compiere.db.postgresql.provider</module>
@@ -118,6 +120,8 @@
 				<module>org.idempiere.zk.iceblue_c.theme</module>
 				<module>org.idempiere.zk.marble.theme</module>
 				<module>javax.websocket-api.fragment</module>
+				<module>org.idempiere.zk.fragment</module>
+				<module>org.idempiere.zweb.fragment</module>
 				<module>org.idempiere.printformat.editor</module>
 				<module>org.idempiere.zk.billboard</module>
 
