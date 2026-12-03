@@ -262,17 +262,38 @@
 	background-color: var(--zk-adwindow-status-background-color);
  }
 
-<%-- title text for collapsed detail panel --%>
-.adtab-form-borderlayout .z-south-collapsed:before { 
+<%-- collapsed detail panel: one row, the expand icon then the title, centred at the grid row height.
+     (iceblue_c stacks the title above a centred icon; ZK 11 lays the bar out as a row from the left,
+     so the icon sat under the title.) ZK measures the bar, so the grid above takes the rest. --%>
+.adtab-form-borderlayout .z-south-collapsed {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	column-gap: var(--zk-spacing-2);
+	box-sizing: border-box;
+	height: var(--zk-list-item-height);
+	padding: 0 var(--zk-window-gutter);
+}
+.adtab-form-borderlayout .z-south-collapsed > .z-borderlayout-icon {
+	position: static;
+	flex: none;
+	height: auto;
+	margin: 0;
+	font-size: var(--zk-icon-size-md);
+	line-height: 1;
+}
+<%-- ZK 11 adds a title element to the bar; iDempiere sets no title, and the empty element took the row --%>
+.adtab-form-borderlayout .z-south-collapsed > .z-south-title:empty {
+	display: none;
+}
+.adtab-form-borderlayout .z-south-collapsed:before {
 	content: '${u:cleanAmp(u:getMsg(u:getCtx(), "Detail"))}';
-	position: absolute; 
+	order: 1;
+	flex: none;
+	white-space: nowrap;
 	font-size: var(--zk-typescale-label-medium-size);
 	font-weight: var(--zk-font-weight-semibold);
-	text-align: center;
-	line-height: 12px;
-	left: 4px;
-	height: 12px;
-	top: 4px;
+	line-height: var(--zk-spacing-5);
 }
 
 @media screen and (max-height: 767px) {
