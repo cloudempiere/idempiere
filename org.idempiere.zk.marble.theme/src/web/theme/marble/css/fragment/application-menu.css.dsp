@@ -197,10 +197,10 @@
 }
 <%-- icon, then the label; the cell writes a space between them (and highlighted search text as
      separate labels), so the label pieces keep their spaces and the icon margin sets the gap --%>
-.global-search-tabpanel .z-listcell:not(.menu-search-list-toolbar-cell) > .z-listcell-content {
+.global-search-tabpanel .z-listcell > .z-listcell-content {
 	display: flex;
 	align-items: center;
-	padding: 0 var(--zk-spacing-2);
+	padding: 0 var(--zk-spacing-1) 0 var(--zk-spacing-2);
 	line-height: var(--zk-spacing-5);
 }
 .global-search-tabpanel .z-listcell-content > [class*="z-icon-"] {
@@ -212,14 +212,10 @@
 .global-search-tabpanel .z-listcell-content > .z-label {
 	white-space: pre-wrap;
 }
-<%-- New and favourite buttons: one small control, centred in its column --%>
-.menu-search-list-toolbar-cell.z-listcell > .z-listcell-content {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 0;
-}
-.menu-search-list-toolbar-cell .fav-new-btn.z-toolbarbutton {
+<%-- New and favourite buttons, in the row's one cell (menu-search-list-item): one small control
+     each, pushed to the right end of the row; the star stays last, New (windows only) before it --%>
+.menu-search-list-item .fav-new-btn.z-toolbarbutton {
+	flex: none;
 	box-sizing: border-box;
 	width: var(--zk-control-height-sm);
 	min-width: 0;
@@ -229,7 +225,13 @@
 	border: 0;
 	border-radius: var(--zk-shape-button);
 }
-.menu-search-list-toolbar-cell .fav-new-btn.z-toolbarbutton [class*="z-icon-"] {
+.menu-search-list-item .fav-new-btn.z-toolbarbutton:first-of-type {
+	margin-left: auto;
+}
+.menu-search-list-item .fav-new-btn.z-toolbarbutton + .fav-new-btn.z-toolbarbutton {
+	margin-left: var(--zk-spacing-1);
+}
+.menu-search-list-item .fav-new-btn.z-toolbarbutton [class*="z-icon-"] {
 	font-size: var(--zk-icon-size-md);
 }
 

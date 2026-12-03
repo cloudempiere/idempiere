@@ -177,15 +177,32 @@
 	background-color: var(--zk-appmenu-highlight-background-color);
 }
 <%-- application menu search result list item --%>
-.menu-search-list-toolbar-cell.z-listcell > div.z-listcell-content {
-	display: inline-flex; 
+.menu-search-list-item.z-listcell > div.z-listcell-content {
+	display: flex;
 	align-items: center;
+}
+<%-- as a flex row the cell drops the space between icon and label, so the icon keeps the gap --%>
+.menu-search-list-item.z-listcell > div.z-listcell-content > [class*="z-icon-"],
+.menu-search-list-item.z-listcell > div.z-listcell-content > img {
+	margin-right: 4px;
+}
+.menu-search-list-item.z-listcell > div.z-listcell-content > .z-label {
+	white-space: pre-wrap;
+}
+<%-- New and favourite buttons at the right end of the row, each in a 28px slot --%>
+.menu-search-list-item .fav-new-btn.z-toolbarbutton {
+	flex: none;
+	box-sizing: border-box;
+	width: 28px;
 	justify-content: center;
 }
-.menu-search-list-toolbar-cell.z-listcell .fav-new-btn.z-toolbarbutton [class^="z-icon-"] {
+.menu-search-list-item .fav-new-btn.z-toolbarbutton:first-of-type {
+	margin-left: auto;
+}
+.menu-search-list-item .fav-new-btn.z-toolbarbutton [class^="z-icon-"] {
 	font-size: larger;
 }
-.menu-search-list-toolbar-cell .fav-new-btn {
+.menu-search-list-item .fav-new-btn {
 	padding: 0px;
     border-left: 0px;
     border-right: 0px;
