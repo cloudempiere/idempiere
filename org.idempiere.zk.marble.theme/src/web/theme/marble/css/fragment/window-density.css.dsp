@@ -78,12 +78,28 @@
 	height: 28px;
 }
 
-<%-- global search popup: one level of padding (was 4px + 8px + 16px around the list) --%>
+<%-- global search popup: one level of padding (was 4px + 8px + 16px around the list).
+     While ZK slides the popup open it sets margin, border and padding of the popup to 0 inline and wraps
+     its content in another div; when the slide ends the popup snapped 4px down and its content 8px
+     right and down. So the popup itself is an empty, unstyled box, and its content (.z-bandpopup, by a
+     descendant selector) carries the frame: gap, border, corners, shadow and padding. --%>
 .z-bandbox-popup.global-search-box {
+	margin: 0;
 	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	overflow: visible;
 }
-.z-bandbox-popup.global-search-box > .z-bandpopup {
+.z-bandbox-popup.global-search-box .z-bandpopup {
+	box-sizing: border-box;
+	margin-top: var(--zk-spacing-1);
 	padding: var(--zk-spacing-2);
+	background-color: var(--zk-color-surface);
+	border: 1px solid var(--zk-color-outline-variant, rgba(0, 0, 0, .12));
+	border-radius: var(--zk-shape-button);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .14);
 }
 <%-- no frame around the tab content: its 1px border made the panels 1px too small for the tab,
      which gave them a second, nearly empty scrollbar next to the list's own --%>

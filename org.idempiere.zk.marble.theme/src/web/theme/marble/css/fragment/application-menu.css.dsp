@@ -187,6 +187,10 @@
 .global-search-tabpanel .fav-new-btn.z-toolbarbutton {
 	transition: none;
 }
+<%-- room for the scrollbar is kept, so the buttons do not move when a search result fits without one --%>
+.global-search-tabpanel .z-listbox-body {
+	scrollbar-gutter: stable;
+}
 .global-search-tabpanel .z-listitem.z-listbox-odd {
 	background-color: var(--zk-list-stripe-background-color);
 }
