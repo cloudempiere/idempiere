@@ -89,3 +89,7 @@ div.z-listbox-body .z-listgroup-header {
 .z-icon-listgroup-open {
 	--_icon: url(${c:encodeURL('~./zul/img/icons/chevron-down.svg')});
 }
+<%-- Marble: the first field row of an open group sat on the header's underline --%>
+.grid-layout tr.z-group + tr > td {
+	padding-top: 8px;
+}
