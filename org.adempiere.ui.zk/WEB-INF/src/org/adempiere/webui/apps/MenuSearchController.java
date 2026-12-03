@@ -473,6 +473,8 @@ public class MenuSearchController implements EventListener<Event>{
 		List<MenuItem> subList = fullModel.subList(INITIAL_LOADING_SIZE, fullModel.size());
 		lml.addAll(subList);
 		fullModel = null;
+		// the user asked for all items: render them now, not screen by screen while scrolling
+		listbox.renderAll();
 		listbox.setSelectedIndex(INITIAL_LOADING_SIZE);
 		Clients.scrollIntoView(listbox.getSelectedItem());
 	}
