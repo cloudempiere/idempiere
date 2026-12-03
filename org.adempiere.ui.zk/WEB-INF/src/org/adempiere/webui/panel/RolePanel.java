@@ -199,7 +199,7 @@ public class RolePanel extends Window implements EventListener<Event>, Deferrabl
     }
 
 	private boolean isLabelAboveInput() {
-		return LayoutUtils.isLabelAboveInputForSmallWidth();
+		return LayoutUtils.isLoginLabelAboveInput();
 	}
 
     /**

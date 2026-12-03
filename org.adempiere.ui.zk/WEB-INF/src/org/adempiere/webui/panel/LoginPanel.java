@@ -262,7 +262,7 @@ public class LoginPanel extends Window implements EventListener<Event>
     }
 
 	private boolean isLabelAboveInput() {
-		return LayoutUtils.isLabelAboveInputForSmallWidth();
+		return LayoutUtils.isLoginLabelAboveInput();
 	}
 
     /**

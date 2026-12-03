@@ -22,6 +22,7 @@ import org.adempiere.webui.component.Mask;
 import org.adempiere.webui.component.Tabpanel;
 import org.adempiere.webui.desktop.IDesktop;
 import org.adempiere.webui.session.SessionManager;
+import org.adempiere.webui.theme.ITheme;
 import org.compiere.model.MSysConfig;
 import org.compiere.util.Env;
 import org.compiere.util.Util;
@@ -588,5 +589,15 @@ public final class LayoutUtils {
 			return MSysConfig.getBooleanValue(MSysConfig.ZK_FIELD_MOBILE_SMALL_WIDTH_LABEL_ABOVE_INPUT, true, Env.getAD_Client_ID(Env.getCtx()));
 		else
 			return false;
+	}
+
+	/**
+	 * Label placement for the login panels (sign-in, role).
+	 * @return true if labels go above the fields: on a small mobile screen (see {@link #isLabelAboveInputForSmallWidth()}),
+	 * or at every width when the theme asks for it ({@link ITheme#LOGIN_LABEL_ABOVE_INPUT})
+	 */
+	public static boolean isLoginLabelAboveInput() {
+		return isLabelAboveInputForSmallWidth()
+				|| "Y".equals(Env.getContext(Env.getCtx(), ITheme.LOGIN_LABEL_ABOVE_INPUT));
 	}
 }
