@@ -264,6 +264,11 @@
 .activities-box .z-button {
 	text-align: left;
 }
+<%-- document status row: the name has no separator of its own; ": " before the count, as before
+     (a non-breaking space, so a flex row keeps it) --%>
+.activities-box.gadget-list-item > .z-label:first-child:not(:only-child)::after {
+	content: ":\00a0";
+}
 
 <%-- list gadgets (Recent Items, Views, document status rows) share one item markup (GadgetList):
      <a class="gadget-list-item"><i class="z-icon-..."></i>Label</a>. A document status row is a grid

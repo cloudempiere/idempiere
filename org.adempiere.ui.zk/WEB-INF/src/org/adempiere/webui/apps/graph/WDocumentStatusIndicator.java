@@ -111,7 +111,8 @@ public class WDocumentStatusIndicator extends Panel implements EventListener<Eve
 	private void init()
 	{
 		nameLabel = new Label();
-		nameLabel.setText(m_documentStatus.get_Translation(MDocumentStatus.COLUMNNAME_Name) + ": ");
+		// the theme draws the separator before the count (": " in iceblue_c and Breeze; a column in Marble)
+		nameLabel.setText(m_documentStatus.get_Translation(MDocumentStatus.COLUMNNAME_Name));
 		StringBuilder tooltip = new StringBuilder();
 		if (m_documentStatus.get_Translation(MDocumentStatus.COLUMNNAME_Description) != null)
 			tooltip.append(m_documentStatus.get_Translation(MDocumentStatus.COLUMNNAME_Description));
