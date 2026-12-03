@@ -178,6 +178,8 @@
 	--zk-gadget-panel-icon-hover-color: var(--zk-color-on-surface);
 	--zk-gadget-panel-icon-hover-bg: #f1f5f9;
 	--zk-gadget-recent-item-text-color: var(--zk-body-text-color);
+	/* start of a menu item link (icon) in the menu tree, Favorites and Recent Items */
+	--zk-menu-item-indent: var(--zk-spacing-2);
 	--zk-gadget-recent-item-hover-background-color: #f1f5f9;
 	--zk-gadget-views-button-hover-text-color: var(--zk-color-on-surface);
 	--zk-gadget-mandatory-process-background-color: #b91c1c;

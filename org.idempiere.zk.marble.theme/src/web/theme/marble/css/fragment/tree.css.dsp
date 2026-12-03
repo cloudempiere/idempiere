@@ -16,7 +16,7 @@
 	}
 }
 .z-treecell-content > .menu-href.z-a {
-	margin-left: 8px;
+	margin-left: var(--zk-menu-item-indent);
 }
 .z-treecell-text {
 	margin-left: 0px;

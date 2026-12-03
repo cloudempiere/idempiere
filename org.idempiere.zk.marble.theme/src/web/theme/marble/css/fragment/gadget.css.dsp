@@ -162,7 +162,8 @@
 
 .recentitems-box A {
 	display: block;
-	padding: 2px 14px 2px 18px;
+	/* + 1px: the tree cell padding, so the icons line up with Favorites */
+	padding: 2px 14px 2px calc(var(--zk-menu-item-indent) + 1px);
  	line-height: 24px;
 	color: var(--zk-gadget-recent-item-text-color) !important;
 }
