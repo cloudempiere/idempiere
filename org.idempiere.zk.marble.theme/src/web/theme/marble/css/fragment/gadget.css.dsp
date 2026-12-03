@@ -554,6 +554,17 @@
 	font-size: var(--zk-icon-size-md);
 	color: inherit;
 }
+<%-- the menu rule draws .menu-href icons 14px wide; list icons keep the icon size --%>
+.dashboard-widget .gadget-list-item > [class*="z-icon-"]::before {
+	width: 1em;
+}
+<%-- no row lines in list gadgets: the hover background marks the row (Favorites tree, document status grid) --%>
+.fav-tree-panel tr.z-treerow,
+.dashboard-widget tr.z-row:has(.gadget-list-item),
+.dashboard-widget tr.z-row:has(.gadget-list-item) > td {
+	border: 0;
+	box-shadow: none;
+}
 <%-- a document status row: the grid cell adds no padding of its own --%>
 .dashboard-widget .z-row-content:has(> .gadget-list-item) {
 	padding: 0;
@@ -562,10 +573,15 @@
 .dashboard-widget .gadget-list-item > .z-label {
 	white-space: pre-wrap;
 }
-<%-- Favorites is a tree (folders, drag and drop); its icon matches the list items --%>
+<%-- Favorites is a tree (folders, drag and drop); icon and label are set like a list item. The tree writes
+     a space between them; as a flex item the label drops it, so the gap alone sets the distance --%>
+.fav-tree-panel .z-treecell-text {
+	display: inline-flex;
+	align-items: center;
+	column-gap: var(--zk-spacing-2);
+}
 .fav-tree-panel .z-treecell-text > [class*="z-icon-"] {
 	width: var(--zk-icon-size-md);
-	margin-right: var(--zk-spacing-2);
 	font-size: var(--zk-icon-size-md);
 }
 
