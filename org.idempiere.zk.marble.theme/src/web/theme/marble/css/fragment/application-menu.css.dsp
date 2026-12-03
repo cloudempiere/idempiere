@@ -126,6 +126,12 @@
 .menu-panel .z-tree-body {
 	scrollbar-gutter: stable;
 }
+<%-- only the tree scrolls: while a folder expands the tree is taller for a moment, until ZK sizes it
+     again, and the panel around tree and footer showed its own scrollbar next to both --%>
+.menu-panel > .z-panel-body,
+.desktop-menu-popup > .z-popup-content {
+	overflow: hidden;
+}
 .menu-panel .z-treerow {
 	border: 0;
 	transition: none;
