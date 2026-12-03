@@ -199,19 +199,19 @@
 	padding-top: 1px;
 }
 
-<%-- AD tab in detail panel with tab level greater than 0 --%>
-.adwindow-detailpane-sub-tab::before {
+<%-- AD tab in detail panel with tab level greater than 0.
+     Marble: the tab's own ::before is Marble's hover state layer, so the triangle is drawn before the tab text --%>
+.adwindow-detailpane-sub-tab .z-tab-text::before {
 	content: '';
-	position: absolute;
+	display: inline-block;
 	width: 0px;
 	height: 0px;
-	top: 6px;
-	left: 4px;
-	border-top: 5px dashed transparent;
-	border-left: 5px dashed var(--zk-adwindow-sub-tab-border-color);
-	border-right: 5px dashed transparent;
-	border-bottom: 5px solid transparent;
-	margin-top: 4px;
+	box-sizing: content-box;
+	vertical-align: middle;
+	margin-right: 4px;
+	border-top: 4px solid transparent;
+	border-bottom: 4px solid transparent;
+	border-left: 5px solid var(--zk-adwindow-sub-tab-border-color);
 }
 
 <%-- ad tab --%>
@@ -422,3 +422,13 @@
 	}
 }
   
+
+<%-- Marble: the detail toolbar is a flex row; the separator grew and pushed the record count over
+     the record navigation. Keep the count after the buttons and the navigation on the right. --%>
+.adwindow-detailpane-toolbar .z-toolbar-content > .z-separator-vertical {
+	flex: 0 0 auto;
+}
+.adwindow-detailpane-toolbar .z-toolbar-content > .docstatus-normal,
+.adwindow-detailpane-toolbar .z-toolbar-content > .docstatus-error {
+	margin-right: auto;
+}
