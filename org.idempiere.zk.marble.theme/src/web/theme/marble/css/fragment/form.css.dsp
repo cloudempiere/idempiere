@@ -20,12 +20,10 @@ td.form-label-above-input.z-cell {
 td.form-label-above-input.login-label {
     text-align: left;
 }
-td.form-label-above-input.login-label .z-label,
 .form-label-above-input .idempiere-label.z-label {
     font-weight: var(--zk-font-weight-regular);
     font-size: var(--zk-typescale-body-small-size) !important;
 }
-.form-label-above-input.z-window .login-box-body,
 .form-label-above-input.adwindow-form,
 .form-label-above-input.input-paramenter-layout {
     padding-left: 1em !important;

@@ -174,3 +174,165 @@
 	text-align: center;
 	margin: 4px 0;
 }
+
+/* Mobile sign-in, after the iDempiere UI/UX Figma prototype ("Mobile — Sign in").
+   Theme only: a single white column, full-width fields and button, compact checkboxes.
+   Fields are 44px high (touch target) with 16px text, so iOS does not zoom in on focus. */
+@media screen and (max-width: 659px) {
+	.login-window,
+	.login-window .z-window-content {
+		background-color: var(--zk-login-box-background-color);
+	}
+	/* the collapsed side panel shows only an expand arrow on a phone */
+	.login-window .z-west-collapsed {
+		display: none !important;   /* ZK sets display inline */
+	}
+	.login-window > div > .z-center {
+		left: 0 !important;
+		width: 100% !important;
+	}
+	.login-window .login-box {
+		--login-mobile-gutter: 24px;
+		width: min(100vw, 400px) !important;
+	}
+	.login-box-header {
+		display: none;
+	}
+	.login-box-body,
+	.login-box-footer {
+		width: 100%;
+		padding: 0 var(--login-mobile-gutter);
+		box-sizing: border-box;
+		border-spacing: 0;
+	}
+	.login-box-body > tbody,
+	.login-box-body tr,
+	.login-box-body td {
+		display: block;
+		width: 100%;
+		box-sizing: border-box;
+	}
+	.login-box-body td.login-label,
+	.login-box-body td.login-field {
+		width: 100%;
+		text-align: left;
+		padding: 0 !important;
+	}
+	.login-box-header-logo {
+		padding: var(--zk-spacing-6, 24px) 0 var(--zk-spacing-2, 8px) !important;
+		text-align: center;
+	}
+	.login-box-header-logo .z-image {
+		height: 96px;
+		width: auto;
+	}
+	/* rows that only hold an empty label (above the checkboxes) */
+	.login-box-body tr:has(> td.login-label > .z-label:empty) {
+		display: none;
+	}
+	/* the .mobile variant outweighs the mobile base size rule (16px on every element) */
+	.login-box-body td.login-label > .z-label,
+	.mobile .login-box .login-box-body td.login-label > .z-label {
+		display: block;
+		margin: var(--zk-spacing-4, 16px) 0 6px;
+		font-size: var(--zk-typescale-body-medium-size);
+		font-weight: var(--zk-font-weight-medium);
+		color: var(--zk-color-on-surface);
+	}
+	.login-box .login-field input.z-textbox,
+	.login-box .login-field .z-combobox,
+	.login-box .login-field .z-datebox {
+		width: 100% !important;
+		height: 44px;
+		box-sizing: border-box;
+	}
+	.login-box .login-field input.z-textbox,
+	.login-box .login-field .z-combobox-input,
+	.login-box .login-field .z-datebox-input {
+		font-size: var(--zk-mobile-font-size);
+		padding: 0 var(--zk-spacing-3, 12px);
+		background-color: var(--zk-color-surface);
+	}
+	.login-box .login-field input.z-textbox,
+	.login-box .login-field .z-combobox,
+	.login-box .login-field .z-datebox {
+		border: 1px solid var(--zk-color-outline);
+		border-radius: 6px;
+	}
+	.login-box .login-field .z-combobox-input,
+	.login-box .login-field .z-combobox-button,
+	.login-box .login-field .z-datebox-input,
+	.login-box .login-field .z-datebox-button {
+		height: 100%;
+		border: 0;
+	}
+	.login-box .login-field input.z-textbox:focus,
+	.login-box .login-field .z-combobox:focus-within,
+	.login-box .login-field .z-datebox:focus-within {
+		background-color: var(--zk-color-surface);
+		border-color: var(--zk-color-primary);
+		box-shadow: 0 0 0 1px var(--zk-color-primary);
+		outline: none;
+	}
+	.login-box .login-field .z-datebox {
+		display: flex;
+	}
+	.login-box .login-field .z-datebox-input {
+		flex: 1;
+		width: auto !important;
+	}
+	/* both checkboxes on one line */
+	.login-box-body > tbody {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--zk-spacing-5, 20px);
+	}
+	.login-box-body tr:has(.z-checkbox) {
+		width: auto;
+		margin-top: var(--zk-spacing-4, 16px);
+	}
+	.login-box-body .z-checkbox {
+		height: auto;
+	}
+	.login-box-body .z-checkbox-mold {
+		margin-left: 0;
+	}
+	.login-box-body .z-checkbox-content,
+	.mobile .login-box .login-box-body .login-field .z-checkbox-content {
+		font-size: var(--zk-typescale-label-large-size);
+	}
+	/* full-width sign-in button, help stays as a square button beside it */
+	.login-box-footer {
+		height: auto;
+		padding: var(--login-mobile-gutter);
+	}
+	.login-box-footer-pnl,
+	.login-box-footer .confirm-panel-right,
+	.login-box-footer .confirm-panel-right > .z-hlayout-inner {
+		padding: 0 !important;
+	}
+	.login-box-footer .confirm-panel-left,
+	.login-box-footer .confirm-panel-center {
+		display: none;
+	}
+	.login-box-footer-pnl {
+		margin: 0 !important;
+	}
+	.login-box-footer .confirm-panel-right {
+		display: flex;
+		gap: var(--zk-spacing-2, 8px);
+		flex: 1;
+		width: 100%;
+	}
+	.login-box-footer .confirm-panel-right > .z-hlayout-inner:first-child {
+		flex: 1;
+	}
+	.login-box-footer .login-btn {
+		height: 44px;
+		min-width: 44px;
+	}
+	.login-box-footer .btn-ok.login-btn {
+		width: 100%;
+		font-size: var(--zk-typescale-label-large-size);
+	}
+}

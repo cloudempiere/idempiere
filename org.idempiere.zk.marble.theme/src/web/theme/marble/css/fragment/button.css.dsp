@@ -93,7 +93,8 @@
 	font-size: var(--zk-icon-size-md);
 }
 
-.mobile .login-btn {
+/* on a phone the help button shows only its icon; the full-width sign-in button keeps its label (login.css.dsp) */
+.mobile .login-btn:not(.btn-ok) {
     font-size: 0px !important;
 }
 
