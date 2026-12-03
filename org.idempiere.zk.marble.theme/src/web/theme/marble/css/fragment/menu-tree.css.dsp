@@ -4,7 +4,7 @@
 	border: 0; margin: 0; padding: 0;
 	${fontFamilyC};
 	${fontSizeM}; 
-	font-weight: normal;
+	font-weight: var(--zk-font-weight-regular);
     overflow-x: hidden;
     white-space: nowrap;
     text-overflow: ellipsis !important;
@@ -15,7 +15,7 @@ div.z-tree-body td.menu-tree-cell {
 	cursor: pointer;
 	padding: 0 2px;
    	${fontSizeM};
-   	font-weight: normal;
+   	font-weight: var(--zk-font-weight-regular);
    	overflow: visible;
 }
 
@@ -23,7 +23,7 @@ div.menu-tree-cell-cnt {
 	border: 0; margin: 0; padding: 0;
 	${fontFamilyC};
 	${fontSizeM}; 
-	font-weight: normal;
+	font-weight: var(--zk-font-weight-regular);
     white-space:nowrap
 }
 
@@ -40,17 +40,17 @@ td.menu-tree-cell-disd a:visited, td.menu-tree-cell-disd a:hover {
 div.z-dottree-body td.menu-tree-cell {
 	cursor: pointer; padding: 0 2px;
 	${fontSizeM}; 
-	font-weight: normal; overflow: visible;
+	font-weight: var(--zk-font-weight-regular); overflow: visible;
 }
 
 div.z-filetree-body td.menu-tree-cell {
 	cursor: pointer; padding: 0 2px;
 	${fontSizeM}; 
-	font-weight: normal; overflow: visible;
+	font-weight: var(--zk-font-weight-regular); overflow: visible;
 }
 
 div.z-vfiletree-body td.menu-tree-cell {
 	cursor: pointer; padding: 0 2px;
 	${fontSizeM}; 
-	font-weight: normal; overflow: visible;
+	font-weight: var(--zk-font-weight-regular); overflow: visible;
 }

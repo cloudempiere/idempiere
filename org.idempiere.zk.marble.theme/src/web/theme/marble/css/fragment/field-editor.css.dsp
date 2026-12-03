@@ -76,8 +76,8 @@
 	width: 16px;	
 	height: 10px;
 	min-height:10px;
-	font-size: 14px;
-	font-weight: lighter;		
+	font-size: var(--zk-typescale-label-large-size);
+	font-weight: var(--zk-font-weight-light);		
 	position: absolute;
 	top: 4px;
 	right: 30px;
@@ -89,7 +89,7 @@
 	box-shadow: none;	
 }
 .editor-box + .btn-negate.z-button [class^="z-icon-"] {
-	font-size: 14px;
+	font-size: var(--zk-icon-size-sm);
 	padding: 0px;
 	line-height: 14px;
 }
@@ -206,7 +206,7 @@ span.grid-combobox-editor {
 	float: right;
 }
 .mandatory-decorator-text {
-	text-decoration: none; font-size: xx-small; vertical-align: top;
+	text-decoration: none; font-size: var(--zk-typescale-label-small-size); vertical-align: top;
 }
 
 .idempiere-mandatory, .idempiere-mandatory input, .idempiere-mandatory a {
@@ -250,7 +250,7 @@ span.grid-combobox-editor {
 	border: none;
 }
 .date-picker-label {
-	font-weight: bold;
+	font-weight: var(--zk-font-weight-semibold);
 	margin: 5px;
 }
 

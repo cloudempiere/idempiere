@@ -64,22 +64,22 @@
 
 .z-button [class^="z-icon-"][disabled],
 .z-button-os [class^="z-icon-"][disabled]{
-	font-size: larger;
+	font-size: var(--zk-icon-size-md);
 	color: var(--zk-button-disabled-icon-color);	
 	padding-left: 2px;
 	padding-right: 2px;
 }
 .z-button.xlarge-toolbarbutton [class^="z-icon-"] {
-	font-size: 24px;
+	font-size: var(--zk-icon-size-xl);
 }
 .z-button.large-toolbarbutton [class^="z-icon-"] {
-	font-size: 20px;
+	font-size: var(--zk-icon-size-lg);
 }
 .z-button.medium-toolbarbutton [class^="z-icon-"] {
-	font-size: 16px;
+	font-size: var(--zk-icon-size-md);
 }
 .z-button.small-toolbarbutton [class^="z-icon-"] {
-	font-size: 12px;
+	font-size: var(--zk-icon-size-xs);
 }
 .btn-ok.z-button [class^="z-icon-"]:before {
 	color: var(--zk-button-ok-icon-color);	
@@ -90,7 +90,7 @@
 	vertical-align: top;
 }
 .z-bandbox-button [class*="z-icon-"], .z-combobox-button [class*="z-icon-"] {
-	font-size: 16px;
+	font-size: var(--zk-icon-size-md);
 }
 
 .mobile .login-btn {

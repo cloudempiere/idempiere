@@ -186,8 +186,8 @@
 	line-height: 16px;
 }
 .z-paging .z-paging-icon {
-    font-size: 12px;
-    font-weight: normal;
+    font-size: var(--zk-icon-size-xs);
+    font-weight: var(--zk-font-weight-regular);
 }
 
 <%-- south region of AD tab for detail panel --%>
@@ -235,7 +235,7 @@
 	padding: 0;
 }
 .adtab-grid .z-checkbox > input[type="checkbox"] {
-	font-size: 14px;
+	font-size: var(--zk-icon-size-sm);
 	height: 14px;
 	width: 14px;
 }
@@ -266,8 +266,8 @@
 .adtab-form-borderlayout .z-south-collapsed:before { 
 	content: '${u:cleanAmp(u:getMsg(u:getCtx(), "Detail"))}';
 	position: absolute; 
-	font-size: 12px; 
-	font-weight: bold;
+	font-size: var(--zk-typescale-label-medium-size);
+	font-weight: var(--zk-font-weight-semibold);
 	text-align: center;
 	line-height: 12px;
 	left: 4px;
@@ -321,11 +321,11 @@
 	margin-top: 8px;
 }
 .activity-card .help-content {
-	font-size: 13px;
+	font-size: var(--zk-typescale-body-medium-size);
 	line-height: 1em;
 }
 .mobile .activity-card .help-content {
-	font-size: 16px;
+	font-size: var(--zk-typescale-body-large-size);
 }
 .record-info-dialog .record-info-radiogroup {
 	padding: 4px 4px 8px 4px;
@@ -349,7 +349,7 @@
 }
 
 .mobile-overflow-link {
-	font-weight: 700; 
+	font-weight: var(--zk-font-weight-semibold); 
 	text-decoration: none;
 	transition: background 0.8s;
 	background-position: center;

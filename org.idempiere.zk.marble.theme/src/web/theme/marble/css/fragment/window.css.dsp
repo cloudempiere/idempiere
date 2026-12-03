@@ -34,7 +34,7 @@ div.wc-modal, div.wc-modal-none, div.wc-highlighted, div.wc-highlighted-none {
 .z-window-highlighted .z-window-header
 {
 	color: var(--zk-window-header-color);
-	font-weight: bold;
+	font-weight: var(--zk-font-weight-semibold);
 }
 
 .z-window-overlapped, .z-window-popup, .z-window-modal, .z-window-highlighted 
@@ -57,7 +57,7 @@ div.wc-modal, div.wc-modal-none, div.wc-highlighted, div.wc-highlighted-none {
 }
 .embedded-dialog .z-window-embedded-header {
 	color: var(--zk-window-embedded-header-color);
-	font-weight: bold;
+	font-weight: var(--zk-font-weight-semibold);
 }
 .embedded-dialog .z-window-embedded
 {

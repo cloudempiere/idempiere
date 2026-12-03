@@ -95,7 +95,7 @@ input:focus, textarea:focus, .z-combobox-input:focus, z-datebox-input:focus, sel
 }
 .z-datebox-button > i {
 	line-height: 24px;
-	font-size: 14px;
+	font-size: var(--zk-icon-size-sm);
 }
 .z-datebox-button:hover > i {
   	color: var(--zk-input-element-hover-icon-color);

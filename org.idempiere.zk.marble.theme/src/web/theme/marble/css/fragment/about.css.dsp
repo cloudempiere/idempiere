@@ -3,7 +3,7 @@
 .about-info-panel {
     overflow: auto;
     line-height: 1.5em;
-    font-size: 1em !important;
+    font-size: var(--zk-typescale-body-medium-size) !important;
 }
 .about-credit-panel {
 }

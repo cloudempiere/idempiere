@@ -2,8 +2,8 @@
 
 <%-- menu item link --%>
 .menu-href {
-	font-size: 11px;
-	font-weight: normal;
+	font-size: var(--zk-typescale-body-medium-size);
+	font-weight: var(--zk-font-weight-regular);
 	color: var(--zk-appmenu-link-color) !important;
 	text-decoration: none !important;
 	padding-right: 4px;
@@ -38,7 +38,7 @@
 	line-height: 10px;
 }
 .menu-href [class^="z-icon-"] {
-	font-size: larger;
+	font-size: var(--zk-icon-size-md);
 	color: var(--zk-appmenu-link-color);	
 	padding-right: 4px;
 	text-align: center;
@@ -47,7 +47,7 @@
 	width: 14px;
 }
 .menu-href-newbtn.z-toolbarbutton [class^="z-icon-"] {
-	font-size: smaller;
+	font-size: var(--zk-icon-size-xs);
 	color: var(--zk-appmenu-link-color);
 }
 .menu-href-newbtn.z-toolbarbutton,
@@ -166,7 +166,7 @@
 }
 .global-search-tabpanel .window-name.z-label {
 	padding: 3px; 
-	font-weight: bold; 
+	font-weight: var(--zk-font-weight-semibold); 
 	display: inline-block;
 }
 .global-search-tabpanel .search-result.z-a {
@@ -183,7 +183,7 @@
 	justify-content: center;
 }
 .menu-search-list-toolbar-cell.z-listcell .fav-new-btn.z-toolbarbutton [class^="z-icon-"] {
-	font-size: larger;
+	font-size: var(--zk-icon-size-md);
 }
 .menu-search-list-toolbar-cell .fav-new-btn {
 	padding: 0px;
@@ -202,5 +202,5 @@
 	display: none;
 }
 .z-menuitem.selected .z-menuitem-text {
-	font-weight: bold;
+	font-weight: var(--zk-font-weight-semibold);
 }

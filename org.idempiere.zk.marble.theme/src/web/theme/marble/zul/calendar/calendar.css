@@ -157,8 +157,8 @@
 /* start devcoffee */
 .z-calendar{
 	font-family:Arial,Sans-serif;
-	font-size:12px;
-	font-weight:normal;
+	font-size: var(--zk-typescale-body-small-size);
+	font-weight: var(--zk-font-weight-regular);
 	font-style:normal;
 	color:#636363;
 	border:1px solid #cfcfcf;
@@ -171,7 +171,7 @@
 }
 
 .z-calendar th{
-	font-weight:bold;
+	font-weight: var(--zk-font-weight-semibold);
 	padding:12px 3px
 }
 
@@ -180,7 +180,7 @@
 }
 
 .z-calendar-title{
-	font-weight:bold;
+	font-weight: var(--zk-font-weight-semibold);
 	color:#636363;
 	width:100%;
 	padding:5px 24px;
@@ -217,7 +217,7 @@
 }
 
 .z-calendar-cell{
-	font-size:11px;
+	font-size: var(--zk-typescale-label-small-size);
 	color:#636363;
 	min-width:24px;
 	min-height:24px;
@@ -305,7 +305,7 @@
 }
 
 .z-calendar-icon{
-	font-size:20px;
+	font-size: var(--zk-icon-size-lg);
 	color:#636363;
 	width:24px;
 	height:24px;
@@ -354,8 +354,8 @@
 
 .z-datebox-timezone{
 	font-family:Arial,Sans-serif;
-	font-size:12px;
-	font-weight:normal
+	font-size: var(--zk-typescale-body-small-size);
+	font-weight: var(--zk-font-weight-regular)
 }
 
 .ie8 .z-calendar{
@@ -459,7 +459,7 @@
 }
 
 .z-calendars-week-header{
-	font-size:11px;
+	font-size: var(--zk-typescale-label-small-size);
 }
 
 .z-calendars-week-header-cnt{
@@ -474,7 +474,7 @@
 	margin-left:4px;
 	padding:3px 2px 2px 3px;
 	white-space:nowrap;
-	font-size: 16px;
+	font-size: var(--zk-typescale-title-medium-size);
 }
 
 .z-calendars-day-of-week-end{
@@ -516,7 +516,7 @@
 	text-decoration:underline;
 	color:white;
 	text-align:center;
-	font-size:11px;
+	font-size: var(--zk-typescale-label-small-size);
 	cursor:pointer;
 	background:#354050
 }
@@ -586,7 +586,7 @@
 	border-top:1px solid #FFFFFF;
 	line-height:22px;
 	margin-bottom:22px;
-	font-size:22px
+	font-size: var(--zk-typescale-title-large-size)
 }
 
 .z-calendars-hour-of-day{
@@ -597,7 +597,7 @@
 	border-bottom:1px solid #FFFFFF;
 	color:#f0f3f5;
 	text-align:center;
-	font-size:11px;
+	font-size: var(--zk-typescale-label-small-size);
 }
 
 .z-calendars-day-of-week-inner.z-calendars-week-today{
@@ -605,7 +605,7 @@
 	border-color:white white white white;
 	border-style:solid;
 	border-width:1px;
-	font-weight:bold;
+	font-weight: var(--zk-font-weight-semibold);
 	padding-top:2px;
 	padding-bottom:1px;
 	color:#ffffff
@@ -661,7 +661,7 @@
 .z-calendars-month-header .z-calendars-day-of-week{
 	color:#5f5f61;
 	padding:1px;
-	font-size:18px;
+	font-size: var(--zk-typescale-title-medium-size);
 }
 
 .z-calendars-month-body{
@@ -713,7 +713,7 @@
 	overflow: hidden;
 	padding-right: 2px;
 	text-align: right;
-	font-size: 14px;
+	font-size: var(--zk-typescale-label-large-size);
 	padding-top: 4px;
 	padding-bottom: 3px;
 }
@@ -743,7 +743,7 @@
 	 background-color:var(--zk-color-primary) !important;
 	 border-radius: 2px;
 	 color: #ffffff;
-	 font-weight: bold;
+	 font-weight: var(--zk-font-weight-semibold);
 	 padding: 1px;
 }
 
@@ -762,7 +762,7 @@
 	vertical-align:bottom;
 	padding-bottom:3px;
 	padding-right:2px;
-	font-weight:normal
+	font-weight: var(--zk-font-weight-regular)
 }
 
 .z-calendars-week-cnt .z-calendars-timezone{
@@ -872,8 +872,8 @@
 
 .z-calevent-header{
 	background:none;
-	font-size:10px;
-	font-weight:bold;
+	font-size: var(--zk-typescale-label-small-size);
+	font-weight: var(--zk-font-weight-semibold);
 	line-height:14px;
 	color:white;
 	white-space:nowrap
@@ -881,7 +881,7 @@
 
 .z-calevent-inner .z-calevent-cnt{
 	background:none;
-	font-size:11px;
+	font-size: var(--zk-typescale-label-small-size);
 	padding-left:1px;
 	padding-right:1px;
 	line-height:14px;
@@ -974,14 +974,14 @@
 .z-calevent-month .z-calevent-header {
     background: transparent;
     color: #354050;
-    font-size: 10px;
+    font-size: var(--zk-typescale-label-small-size);
     white-space: nowrap;
 }
 
 .z-calevent-month .z-calevent-cnt {
     background: transparent;
     color: #354050;
-    font-size: 11px;
+    font-size: var(--zk-typescale-label-small-size);
     white-space: nowrap;
 }
 

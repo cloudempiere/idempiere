@@ -1,11 +1,10 @@
 <%-- Marble: typography and spacing consistency (UX audit 2026-12-03).
      Sizes follow Marble's type scale: body text --zk-font-size (body-medium, 13px), titles title-small (14px).
-     The base size rule in theme.css.dsp ([class*="z-"]:not(...):not(...)) has specificity 0,3,0, so the size
-     rules below use at least 0,3,0; this fragment is included after it, so equal specificity wins. --%>
+     The base size rule in theme.css.dsp has zero specificity (:where), so these rules apply as written. --%>
 :root {
 	<%-- titles one step above body text (title-small): hierarchy by size and weight, not by weight alone --%>
 	--zk-title-font-size: var(--zk-typescale-title-small-size);
-	--zk-title-font-weight: 600;
+	--zk-title-font-weight: var(--zk-font-weight-semibold);
 	<%-- one left gutter for window chrome: tab title, status line, detail area --%>
 	--zk-window-gutter: 8px;
 }

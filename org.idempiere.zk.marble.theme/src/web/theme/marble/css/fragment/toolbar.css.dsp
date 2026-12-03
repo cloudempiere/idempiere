@@ -56,16 +56,16 @@
 	padding-right: 4px;
 }
 .z-toolbarbutton.xlarge-toolbarbutton [class^="z-icon-"] {
-	font-size: 24px;
+	font-size: var(--zk-icon-size-xl);
 }
 .z-toolbarbutton.large-toolbarbutton [class^="z-icon-"] {
-	font-size: 20px;
+	font-size: var(--zk-icon-size-lg);
 }
 .z-toolbarbutton.medium-toolbarbutton [class^="z-icon-"] {
-	font-size: 16px;
+	font-size: var(--zk-icon-size-md);
 }
 .z-toolbarbutton.small-toolbarbutton [class^="z-icon-"] {
-	font-size: 12px;
+	font-size: var(--zk-icon-size-xs);
 }
 .z-toolbarbutton {
 	display: inline-flex;	
@@ -102,13 +102,13 @@
 <%-- toolbar button with font icon --%>
 @media screen and (max-width: 767px) {
 	.font-icon-toolbar-button.toolbar-button [class^="z-icon-"] {
-		font-size: 18px;
+		font-size: var(--zk-icon-size-md);
 		color: inherit;
 	}
 }
 @media screen and (min-width: 768px) {
 	.font-icon-toolbar-button.toolbar-button [class^="z-icon-"] {
-		font-size: 16px;
+		font-size: var(--zk-icon-size-md);
 		color: inherit;
 	}
 }

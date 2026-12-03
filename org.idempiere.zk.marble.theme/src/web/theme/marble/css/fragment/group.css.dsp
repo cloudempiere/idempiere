@@ -6,8 +6,8 @@ tr.z-group {
 .z-group-header .z-label {
 	color: var(--zk-group-header-text-color);
 	width: auto;
-	font-weight: 600; <%-- Marble: three weights (400/500/600); bold 700 was used only here --%>
-	font-size: 11px;
+	font-weight: var(--zk-font-weight-semibold); <%-- Marble: three weights (400/500/600); bold 700 was used only here --%>
+	font-size: var(--zk-typescale-body-medium-size);
 }
 
 .z-group td.z-group-inner {
@@ -23,7 +23,7 @@ tr.z-group {
 .mobile .z-group td.z-group-inner .z-group-icon {
     height: 24px;
     line-height: 24px;
-    font-size: 20px;
+    font-size: var(--zk-icon-size-lg);
 }
 .mobile .z-group td.z-group-inner .z-label {
     line-height: 24px;
@@ -75,11 +75,11 @@ div.z-listbox-body .z-listgroup-header {
 }
 .z-listgroup-icon {
 	display: inline-block;
-	font-weight: bold;
+	font-weight: var(--zk-font-weight-semibold);
 	font-style: normal;
 	height: 22px;
 	width: 22px;
-	font-size: 18px;
+	font-size: var(--zk-icon-size-md);
 	padding-top: 2px;
 }
 <%-- Marble: SVG masks instead of Font Awesome glyphs --%>

@@ -10,8 +10,8 @@ td.form-label-above-input div.form-label {
     text-align: left;
 }
 td.form-label-above-input div.form-label > span.z-label {
-    font-weight: 400;
-    font-size: smaller !important;
+    font-weight: var(--zk-font-weight-regular);
+    font-size: var(--zk-typescale-body-small-size) !important;
 }
 td.form-label-above-input.z-cell {
     padding-top: 5px;
@@ -22,8 +22,8 @@ td.form-label-above-input.login-label {
 }
 td.form-label-above-input.login-label .z-label,
 .form-label-above-input .idempiere-label.z-label {
-    font-weight: 400;
-    font-size: smaller !important;
+    font-weight: var(--zk-font-weight-regular);
+    font-size: var(--zk-typescale-body-small-size) !important;
 }
 .form-label-above-input.z-window .login-box-body,
 .form-label-above-input.adwindow-form,

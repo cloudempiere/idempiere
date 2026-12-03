@@ -29,7 +29,7 @@ Copyright (C) 2009 Idalica Corporation
 		margin-top: 20px;
 		-moz-border-radius: 5px;
 		-webkit-border-radius: 5px;
-		font-size: 9pt;
+		font-size: var(--zk-typescale-body-small-size);
 	}
 </style>
 ]]>

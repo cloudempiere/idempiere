@@ -30,7 +30,7 @@
 
 <%-- user name and links --%>
 .desktop-header-font {
-	font-size: 10px;
+	font-size: var(--zk-typescale-body-small-size);
 }
 
 <%-- popup container for collapsed desktop header --%>
@@ -67,7 +67,7 @@
 	vertical-align: middle;
 }
 .desktop-user-panel.mobile .desktop-header-font.desktop-header-username {
-	font-weight: 600;
+	font-weight: var(--zk-font-weight-semibold);
     white-space: nowrap;
 }
 .desktop-user-panel.mobile {
@@ -97,7 +97,7 @@
 	color: var(--zk-color-on-surface);
 }
 .desktop-header-bell-icon {
-	font-size: 16px;
+	font-size: var(--zk-icon-size-md);
 }
 .desktop-header-notification-badge {
 	position: absolute;
@@ -107,8 +107,8 @@
 	height: 16px;
 	line-height: 16px;
 	padding: 0 4px;
-	font-size: 10px;
-	font-weight: 700;
+	font-size: var(--zk-typescale-label-small-size);
+	font-weight: var(--zk-font-weight-semibold);
 	text-align: center;
 	color: #ffffff;
 	background-color: #e0f2fe;
@@ -139,8 +139,8 @@
 	border-radius: 50%;
 	background-color: var(--zk-color-primary);
 	color: var(--zk-color-on-primary);
-	font-size: 11px;
-	font-weight: 600;
+	font-size: var(--zk-typescale-label-medium-size);
+	font-weight: var(--zk-font-weight-semibold);
 	letter-spacing: 0.5px;
 	margin-right: 6px;
 	flex-shrink: 0;
@@ -158,8 +158,8 @@
 	}
 }
 .desktop-header-username {
-	font-size: 12px;
-	font-weight: 600;
+	font-size: var(--zk-typescale-body-medium-size);
+	font-weight: var(--zk-font-weight-semibold);
 	color: var(--zk-color-on-surface);
 	line-height: 14px;
 	white-space: nowrap;
@@ -167,7 +167,7 @@
 	text-overflow: ellipsis;
 }
 .desktop-header-usersub {
-	font-size: 10px;
+	font-size: var(--zk-typescale-body-small-size);
 	color: var(--zk-color-on-surface-variant);
 	line-height: 14px;
 	white-space: nowrap;
@@ -175,7 +175,7 @@
 	text-overflow: ellipsis;
 }
 .desktop-header-user-caret {
-	font-size: 12px;
+	font-size: var(--zk-icon-size-xs);
 	color: var(--zk-color-on-surface-variant);
 }
 
@@ -209,8 +209,8 @@
 	border-radius: 50%;
 	background-color: var(--zk-color-primary);
 	color: var(--zk-color-on-primary);
-	font-size: 15px;
-	font-weight: 600;
+	font-size: var(--zk-typescale-title-medium-size);
+	font-weight: var(--zk-font-weight-semibold);
 	margin-right: 12px;
 	flex-shrink: 0;
 }
@@ -220,16 +220,16 @@
 	overflow: hidden;
 }
 .user-menu-name {
-	font-size: 13px;
-	font-weight: 600;
+	font-size: var(--zk-typescale-title-small-size);
+	font-weight: var(--zk-font-weight-semibold);
 	color: var(--zk-color-on-surface);
 }
 .user-menu-email {
-	font-size: 11px;
+	font-size: var(--zk-typescale-body-small-size);
 	color: var(--zk-color-on-surface-variant);
 }
 .user-menu-org, .user-menu-warehouse, .user-menu-role {
-	font-size: 11px;
+	font-size: var(--zk-typescale-body-small-size);
 	color: var(--zk-color-on-surface-variant);
 	margin-top: 2px;
 }
@@ -247,7 +247,7 @@
 	width: 100% !important;
 	padding: 7px 10px !important;
 	border-radius: 6px !important;
-	font-size: 12px !important;
+	font-size: var(--zk-typescale-body-medium-size) !important;
 	color: var(--zk-color-on-surface) !important;
 	text-align: left !important;
 	border: none !important;
@@ -258,7 +258,7 @@
 	color: var(--zk-color-on-surface) !important;
 }
 .user-menu-item [class^="z-icon-"] {
-	font-size: 14px;
+	font-size: var(--zk-icon-size-sm);
 	width: 20px;
 	text-align: center;
 	margin-right: 8px;
@@ -314,8 +314,8 @@
 	border-top-right-radius: 8px;
 }
 .notification-popup-title {
-	font-size: 13px;
-	font-weight: 600;
+	font-size: var(--zk-typescale-title-small-size);
+	font-weight: var(--zk-font-weight-semibold);
 	color: var(--zk-color-on-surface);
 }
 .notification-item-row {
@@ -331,7 +331,7 @@
 	background-color: #f1f5f9;
 }
 .notification-item-icon {
-	font-size: 14px;
+	font-size: var(--zk-icon-size-sm);
 	width: 22px;
 	text-align: center;
 	margin-right: 8px;
@@ -341,13 +341,13 @@
 	color: var(--zk-color-primary);
 }
 .notification-item-name {
-	font-size: 12px;
+	font-size: var(--zk-typescale-body-medium-size);
 	color: var(--zk-color-on-surface);
 	flex-grow: 1;
 }
 .notification-item-badge {
-	font-size: 11px;
-	font-weight: 600;
+	font-size: var(--zk-typescale-label-small-size);
+	font-weight: var(--zk-font-weight-semibold);
 	padding: 2px 7px;
 	border-radius: 10px;
 	margin-left: 8px;
@@ -361,7 +361,7 @@
 	color: var(--zk-color-on-surface-variant);
 }
 .notification-empty-text {
-	font-size: 12px;
+	font-size: var(--zk-typescale-body-small-size);
 	color: var(--zk-color-on-surface-variant);
 	display: flex;
 	align-items: center;
@@ -521,7 +521,7 @@
 }
 .window-container-toolbar-btn.z-toolbarbutton .z-toolbarbutton-content [class^="z-icon"] {
 	padding: 3px 3px;
-	font-size: 16px;
+	font-size: var(--zk-icon-size-md);
 	color: var(--zk-desktop-toolbar-icon-color);
 }
 .window-container-toolbar > .z-toolbar-content,
@@ -538,13 +538,13 @@
 	padding: 2px 3px;
 }
 .window-container-toolbar-btn.tab-list.z-toolbarbutton > .z-toolbarbutton-content {
-	font-size: 14px;
+	font-size: var(--zk-typescale-label-large-size);
 	padding-right: 6px;
 }
 .window-container-toolbar-btn.tab-list.z-toolbarbutton > .z-toolbarbutton-content > i {
 	padding-right: 0px;
 	margin-right: -4px;
-	font-size: 18px;
+	font-size: var(--zk-icon-size-md);
 }
 
 <%-- Marble: the avatar letter takes the avatar's on-primary color (the generic .z-label color made it dark) --%>

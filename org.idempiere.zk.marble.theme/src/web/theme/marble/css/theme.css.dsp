@@ -31,7 +31,22 @@
     --zk-screen-font-size-large: var(--zk-base-font-size);
     --zk-screen-font-size-medium: var(--zk-base-font-size);
     --zk-screen-font-size-small: var(--zk-base-font-size);
-    --zk-mobile-font-size: 15px;
+    --zk-mobile-font-size: var(--zk-typescale-body-large-size); <%-- Marble body-large (16px) for touch screens --%>
+
+	<%-- Marble: icon size scale (Marble defines only per-component icon sizes). Font and mask icons take their
+	     size from these tokens; text sizes come from --zk-typescale-*. No raw px font sizes outside :root. --%>
+	--zk-icon-size-xs: 12px;
+	--zk-icon-size-sm: 14px;
+	--zk-icon-size-md: 16px;
+	--zk-icon-size-lg: 20px;
+	--zk-icon-size-xl: 24px;
+	--zk-icon-size-xxl: 32px;
+
+	<%-- Marble: font weight tokens; three text weights (regular, medium, semibold) plus light for icon glyphs --%>
+	--zk-font-weight-light: 300;
+	--zk-font-weight-regular: 400;
+	--zk-font-weight-medium: 500;
+	--zk-font-weight-semibold: 600;
 
 	--zk-attachment-drag-border-color: #3fb900;
     --zk-frozen-background-color: white;
@@ -265,7 +280,10 @@ html,body {
 :root {
 	--zk-font-size: var(--zk-base-font-size);
 }
-[class*="z-"]:not([class*="z-icon-"]):not([class*="z-group-icon-"]) {
+<%-- :where() gives this base rule zero specificity: it still overrides Marble's component sizes (those sit in
+     the zk-components cascade layer, below unlayered rules), while every more specific rule that sets a
+     type-scale token (titles, secondary text, badges) applies without !important or specificity tricks --%>
+:where([class*="z-"]:not([class*="z-icon-"]):not([class*="z-group-icon-"])) {
 	font-size: var(--zk-font-size);
 }
 

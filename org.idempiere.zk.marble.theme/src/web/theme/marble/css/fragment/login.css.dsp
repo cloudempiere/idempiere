@@ -25,14 +25,14 @@
 }
 
 .login-box-header-txt {
-	font-weight: bold;
+	font-weight: var(--zk-font-weight-semibold);
 	position: relative;
 	display: inline-block;
 	text-align: left;
 	padding: 10px;
 	color: var(--zk-login-header-text-color) !important;
 	width: 100%;	
-	font-size: 1.6em !important;
+	font-size: var(--zk-typescale-title-large-size) !important;
 }
 
 .login-box-header-logo {

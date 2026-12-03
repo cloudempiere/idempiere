@@ -25,8 +25,8 @@
 .z-caption .z-caption-content {
 	cursor: move;
 	padding: 0px;
-	font-size: 13px;
-	font-weight: 600;
+	font-size: var(--zk-typescale-body-medium-size);
+	font-weight: var(--zk-font-weight-semibold);
 	color: var(--zk-gadget-panel-header-text-color, #1e293b);
 	letter-spacing: 0.01em;
 }
@@ -39,7 +39,7 @@
 	flex-shrink: 0;
 }
 .z-panel-icon {
-	font-size: 12px !important;
+	font-size: var(--zk-icon-size-xs) !important;
 	color: var(--zk-gadget-panel-icon-color, #94a3b8) !important;
 	margin: 0 0 0 4px !important;
 	line-height: 1 !important;
@@ -137,7 +137,7 @@
 }
 .favourites-box .trash-font-icon {
 	font-family: var(--zk-icon-font-family);
-	font-size: 20px;
+	font-size: var(--zk-icon-size-lg);
 }
 .fav-new-btn img {
 	height: 16px;
@@ -156,7 +156,7 @@
 }
 
 .recentitems-box .menu-href [class^="z-icon-"] {
-	font-size: 12px !important;
+	font-size: var(--zk-icon-size-xs) !important;
 	color: var(--zk-gadget-recent-item-text-color);
 }
 
@@ -185,7 +185,7 @@
 }
 .recentitems-box .trash-font-icon {
 	font-family: var(--zk-icon-font-family);
-	font-size: 12px;
+	font-size: var(--zk-icon-size-xs);
 }
 
 <%-- embedded report content --%>
@@ -358,8 +358,8 @@
 .help-content
 {
 	padding: 5px;
-	font-size: 12px;
-	font-weight: normal;
+	font-size: var(--zk-typescale-body-small-size);
+	font-weight: var(--zk-font-weight-regular);
 	line-height: 1.3em;
 }
 .help-content p {
@@ -367,7 +367,7 @@
 }
 .mobile .help-content
 {
-	font-size: 14px;
+	font-size: var(--zk-typescale-body-large-size);
 }
 
 <%-- User Favorite Dashboard Panel Start --%>
@@ -481,14 +481,14 @@
 .dashboard-widget .dashboard-content-help-icon:hover ~ .dashboard-content-help-popup {
 	align-self: flex-start;
 	margin-top: 36px;
-	font-size: 12px;
-	font-weight: normal;
+	font-size: var(--zk-typescale-body-small-size);
+	font-weight: var(--zk-font-weight-regular);
 }
 .dashboard-widget .dashboard-content-help-icon {
 	padding: 2px;
 }
 .dashboard-widget .dashboard-content-help-icon .z-icon-Help {
-	font-size: 14px;
+	font-size: var(--zk-icon-size-sm);
 	color: var(--zk-color-on-surface-variant);
 }
 <%-- Marble: gadget toolbars (Recent Items, Calendar) had 13px + 16px side padding --%>
@@ -500,7 +500,7 @@
 }
 <%-- Calendar gadget: ~24px day columns; smaller weekday headers so Mon/Tue/Wed do not run together --%>
 .dashboard-widget .z-calendars-month-header th.z-calendars-day-of-week {
-	font-size: 10px;
+	font-size: var(--zk-typescale-label-small-size);
 	overflow: hidden;
 	text-overflow: clip;
 	padding-left: 0px;
@@ -545,7 +545,7 @@
 	min-width: 0px;
 	text-align: center;
 	white-space: normal;
-	font-size: 11px;
+	font-size: var(--zk-typescale-label-small-size);
 	color: var(--zk-color-on-surface-variant);
 }
 .dashboard-widget .calendar-toolbar .z-hlayout-inner:nth-child(2) { order: 7; }
@@ -556,7 +556,7 @@
 	padding: 0px 8px;
 	min-height: 0px;
 	height: 26px;
-	font-size: 12px;
+	font-size: var(--zk-typescale-label-medium-size);
 }
 .dashboard-widget .calendar-toolbar .arrows .text {
 	padding: 2px;
@@ -572,7 +572,7 @@
      Activities labels a hard-coded black from Java (counts above zero stay red) --%>
 .dashboard-widget .views-box .z-toolbarbutton,
 .dashboard-widget .views-box .z-toolbarbutton-content {
-	font-weight: 400;
+	font-weight: var(--zk-font-weight-regular);
 }
 .dashboard-widget .activities-box .z-label[style*="color:#000000"] {
 	color: var(--zk-body-text-color) !important;

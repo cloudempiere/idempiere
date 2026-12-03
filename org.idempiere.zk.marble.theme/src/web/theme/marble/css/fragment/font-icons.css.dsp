@@ -59,14 +59,14 @@
 	--_icon: url(${c:encodeURL('~./zul/img/icons/circle-x.svg')});
 }
 .z-icon-ErrorMessageBox::before {
-	font-size: 32px;
+	font-size: var(--zk-icon-size-xxl);
 	color: var(--zk-font-icons-error-message-color);
 }
 .z-icon-ExclamationMessageBox {
 	--_icon: url(${c:encodeURL('~./zul/img/icons/circle-alert.svg')});
 }
 .z-icon-ExclamationMessageBox::before {
-	font-size: 32px;
+	font-size: var(--zk-icon-size-xxl);
 	color: var(--zk-font-icons-exclamation-message-color);
 }
 .z-icon-ExcludeSelected {
@@ -143,7 +143,7 @@
 	--_icon: url(${c:encodeURL('~./zul/img/icons/info.svg')});
 }
 .z-icon-InfoMessageBox::before {
-	font-size: 32px;
+	font-size: var(--zk-icon-size-xxl);
 	color: var(--zk-font-icons-info-message-color);
 }
 .z-icon-InfoInOut {
@@ -273,7 +273,7 @@
 	--_icon: url(${c:encodeURL('~./zul/img/icons/circle-help.svg')});
 }
 .z-icon-QuestionMessageBox::before {
-	font-size: 32px;
+	font-size: var(--zk-icon-size-xxl);
 	color: var(--zk-font-icons-question-message-color);
 }
 .z-icon-QuickForm {

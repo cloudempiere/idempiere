@@ -10,8 +10,8 @@
 }
 
 .z-tab-button [class*="z-icon-"] {
-	font-weight: 100;
-    font-size: 10px;
+	font-weight: var(--zk-font-weight-light);
+    font-size: var(--zk-icon-size-xs);
 }
 
 .z-tabbox-icon.z-tabbox-left-scroll, .z-tabbox-icon.z-tabbox-right-scroll {

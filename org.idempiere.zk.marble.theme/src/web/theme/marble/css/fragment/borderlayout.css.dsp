@@ -91,7 +91,7 @@
 }
 
 .z-east-icon, .z-west-icon, .z-north-icon, .z-south-icon {
-    font-size: 10px;
+    font-size: var(--zk-icon-size-xs);
 }
 
 .z-east-splitter, .z-west-splitter, .z-north-splitter, .z-south-splitter {

@@ -24,7 +24,7 @@
 .z-grid tbody tr.grid-inactive-row span.row-indicator-selected.z-icon-Edit,
 .z-grid tbody tr.highlight span.row-indicator-selected.z-icon-Edit {
 	font-family: var(--zk-icon-font-family);
-	font-size: larger;
+	font-size: var(--zk-icon-size-md);
 	color: var(--zk-grid-row-indicator-color); 
 }
 .z-grid tbody tr.highlight td.z-cell { 

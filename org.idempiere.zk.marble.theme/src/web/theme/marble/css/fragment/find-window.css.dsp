@@ -63,13 +63,13 @@
 .modern-menu-item {
     padding: 14px 18px;
     margin: 0;
-    font-size: 14px;
+    font-size: var(--zk-typescale-label-large-size);
     color: var(--zk-find-window-menu-text-color);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
     width: 100%;
     box-sizing: border-box;
-    font-weight: 500;
+    font-weight: var(--zk-font-weight-medium);
     letter-spacing: 0.3px;
     display: flex;
     align-items: center;
@@ -82,7 +82,7 @@
 @media (max-width: 768px) {
     .modern-checkbox-item {
         padding: 16px 20px;
-        font-size: 16px;
+        font-size: var(--zk-typescale-body-large-size);
         min-height: 48px;
         letter-spacing: 0.2px;
     }
@@ -91,9 +91,9 @@
 @media (max-width: 480px) {
     .modern-checkbox-item {
         padding: 18px 22px;
-        font-size: 16px;
+        font-size: var(--zk-typescale-body-large-size);
         min-height: 52px;
-        font-weight: 400;
+        font-weight: var(--zk-font-weight-regular);
     }
 }
 
@@ -138,7 +138,7 @@
 @media (max-width: 768px) {
     .modern-menu-item {
         padding: 16px 20px;
-        font-size: 16px;
+        font-size: var(--zk-typescale-body-large-size);
         min-height: 48px;
         letter-spacing: 0.2px;
     }
@@ -147,9 +147,9 @@
 @media (max-width: 480px) {
     .modern-menu-item {
         padding: 18px 22px;
-        font-size: 16px;
+        font-size: var(--zk-typescale-body-large-size);
         min-height: 52px;
-        font-weight: 400;
+        font-weight: var(--zk-font-weight-regular);
     }
 }
 
@@ -166,7 +166,7 @@
 /* Delete button specific styling */
 .modern-menu-delete {
     color: var(--zk-find-window-delete-text-color);
-    font-weight: 600;
+    font-weight: var(--zk-font-weight-semibold);
 }
 
 .modern-menu-delete:hover {
@@ -189,8 +189,8 @@
 
 /* Checkbox styling with mobile improvements */
 .modern-checkbox-item .z-checkbox-content {
-    font-size: 14px;
-    font-weight: 500;
+    font-size: var(--zk-typescale-label-large-size);
+    font-weight: var(--zk-font-weight-medium);
     color: inherit;
 }
 
@@ -202,8 +202,8 @@
 
 @media (max-width: 768px) {
     .modern-checkbox-item .z-checkbox-content {
-        font-size: 16px;
-        font-weight: 400;
+        font-size: var(--zk-typescale-body-large-size);
+        font-weight: var(--zk-font-weight-regular);
     }
     
     .modern-checkbox-item .z-checkbox {
