@@ -93,9 +93,10 @@
 .z-toolbarbutton[disabled], .z-toolbarbutton[disabled]:hover {
 	background-color: var(--zk-toolbar-button-background-color);
 }
+<%-- Marble: use Marble's own (gray) state layer and focus ring instead of a solid blue fill --%>
 .z-toolbarbutton:focus {
-    color: var(--zk-toolbar-button-focus-text-color);
-    background-color: var(--zk-toolbar-button-focus-background-color);
+    color: revert-layer;
+    background-color: revert-layer;
 }
 
 <%-- toolbar button with font icon --%>
@@ -116,8 +117,8 @@
 	color :var(--zk-toolbar-button-text-color);
 }
 .font-icon-toolbar-button.toolbar-button:hover {
-	color: var(--zk-toolbar-button-checked-color);
-	background-color: var(--zk-toolbar-button-checked-background-color);
+	color: var(--zk-toolbar-button-text-color);
+	background-color: revert-layer;
 }
 .font-icon-toolbar-button.toolbar-button, .font-icon-toolbar-button.toolbar-button .z-toolbarbutton-content {
 	display:inline-flex;
