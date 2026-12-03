@@ -58,7 +58,7 @@
 	border-right: 1px solid white;
 }
 .tabs .cm :hover {
-	background: #7ac8ff;
+	background: var(--zk-color-primary-light);
 }
 .tabs .text {
 	line-height: 1.2em;
@@ -106,7 +106,7 @@
 	zoom: 1;
 }
 .arrow-left {
-	border-color: #0093f9 #f2f9ff #0093f9 #0093f9;
+	border-color: var(--zk-color-primary) color-mix(in srgb, var(--zk-color-primary) 5%, #ffffff) var(--zk-color-primary) var(--zk-color-primary);
 	border-style: solid;
 	border-width: 5px;
 	height: 0;
@@ -117,7 +117,7 @@
 	line-height: 0;
 }
 .arrow-right {
-	border-color: #0093f9 #0093f9 #0093f9 #f2f9ff;
+	border-color: var(--zk-color-primary) var(--zk-color-primary) var(--zk-color-primary) color-mix(in srgb, var(--zk-color-primary) 5%, #ffffff);
 	border-style: solid;
 	border-width: 5px;
 	height: 0;
@@ -127,13 +127,13 @@
 	line-height: 0;
 }
 .arrow-over .cnt {
-	background-color: #f2f9ff;
+	background-color: color-mix(in srgb, var(--zk-color-primary) 5%, #ffffff);
 }
 .arrow-over .arrow-left {
-	border-color: #f2f9ff #0093f9 #f2f9ff #f2f9ff ;
+	border-color: color-mix(in srgb, var(--zk-color-primary) 5%, #ffffff) var(--zk-color-primary) color-mix(in srgb, var(--zk-color-primary) 5%, #ffffff) color-mix(in srgb, var(--zk-color-primary) 5%, #ffffff) ;
 }
 .arrow-over .arrow-right {
-	border-color: #f2f9ff #f2f9ff #f2f9ff #0093f9;
+	border-color: color-mix(in srgb, var(--zk-color-primary) 5%, #ffffff) color-mix(in srgb, var(--zk-color-primary) 5%, #ffffff) color-mix(in srgb, var(--zk-color-primary) 5%, #ffffff) var(--zk-color-primary);
 }
 .blue *, .red *, .green *, .purple *, .khaki * {
 	color: white;
@@ -234,11 +234,11 @@
 	-o-border-radius:4px;
 	-ms-border-radius:4px;
 	border-radius:4px;
-	background:#d6f0fd
+	background:color-mix(in srgb, var(--zk-color-primary) 16%, #ffffff)
 }
 
 .z-calendar-weekend{
-	color:#0093f9;
+	color:var(--zk-color-primary);
 	background:#f2f2f2
 }
 
@@ -291,12 +291,12 @@
 	-o-border-radius:4px;
 	-ms-border-radius:4px;
 	border-radius:4px;
-	background:#d3edfa
+	background:color-mix(in srgb, var(--zk-color-primary) 16%, #ffffff)
 }
 
 .z-calendar-selected:hover{
 	color:#008bb6;
-	background:#0093f9
+	background:var(--zk-color-primary)
 }
 
 .z-calendar-outside{
@@ -601,7 +601,7 @@
 }
 
 .z-calendars-day-of-week-inner.z-calendars-week-today{
-	background-color:#0093f9;
+	background-color:var(--zk-color-primary);
 	border-color:white white white white;
 	border-style:solid;
 	border-width:1px;
@@ -612,7 +612,7 @@
 }
 
 .z-calendars-week-day.z-calendars-week-today{
-	background-color:#0093f9
+	background-color:var(--zk-color-primary)
 }
 
 .z-calendars-week-day{
@@ -697,7 +697,7 @@
 
 .z-calendars-day-of-month-bg td:hover{
 	cursor: pointer;
-    background: #0093f9 !important;
+    background: var(--zk-color-primary) !important;
 }
 
 .z-calendars-day-of-month-body{
@@ -740,7 +740,7 @@
 }
 
 .z-calendars-month-date.z-calendars-week-today>.z-calendars-month-date-cnt{
-	 background-color:#0093f9 !important;
+	 background-color:var(--zk-color-primary) !important;
 	 border-radius: 2px;
 	 color: #ffffff;
 	 font-weight: bold;
@@ -1006,7 +1006,7 @@
 }
 
 a.refresh > span.z-toolbarbutton-content {
-	background-color: #0093f9;
+	background-color: var(--zk-color-primary);
     color: white;
     padding: 5px;
 }

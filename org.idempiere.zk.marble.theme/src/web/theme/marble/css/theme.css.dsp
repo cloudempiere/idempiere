@@ -9,12 +9,15 @@
 	--zk-base-content-font-family: var(--zk-base-title-font-family);
 
 	--zk-color-primary: #0093F9;
+	/* Marble: light tint of the primary color, so hover and checked states follow the brand presets
+	   (org.zkoss.theme.marble.brand); 50% of #0093F9 on white is the former #7ac8ff */
+	--zk-color-primary-light: color-mix(in srgb, var(--zk-color-primary) 50%, #ffffff);
 	
 	--zk-mask-background-color: #FFFFFF; /* #E0E1E3 */;
 	--zk-mesh-cell-focus-box-shadow-color: transparent; /* var(--zk-color-primary); */
 	--zk-toolbar-button-background-color: transparent;
     --zk-toolbar-button-checked-color: #fff; /* var(--zk-text-color-default3); */
-    --zk-toolbar-button-checked-background-color: #7ac8ff; /* var(--zk-color-primary); */
+    --zk-toolbar-button-checked-background-color: var(--zk-color-primary-light); /* var(--zk-color-primary); */
 
 	/* Custom CSS variables */
 	--zk-body-background-color: #f4f6f9;
@@ -53,7 +56,7 @@
 	--zk-borderlayout-splitter-background-color: #f9fcff;
 
 	--zk-button-os-hover-color: #ffffff;
-	--zk-button-os-hover-background-color: #7ac8ff;
+	--zk-button-os-hover-background-color: var(--zk-color-primary-light);
 	--zk-button-focus-border-color-local: black;
 	--zk-button-sorttab-shadow-color: #bbb;
 	--zk-button-sorttab-color: var(--zk-color-on-surface-variant);
@@ -88,7 +91,7 @@
 	--zk-field-editor-html-hover-border-color: #a8a8a8;
 	--zk-field-editor-mandatory-border-color: red;
 	--zk-field-editor-mandatory-label-color: red;
-	--zk-field-editor-action-hover-background-color: #7ac8ff;
+	--zk-field-editor-action-hover-background-color: var(--zk-color-primary-light);
 	--zk-field-editor-fullsize-image-border-color: #ccc;
 	--zk-field-editor-fullsize-image-background-color: #e3f4f9;
 
@@ -180,7 +183,7 @@
 	--zk-input-element-disabled-color: var(--zk-color-on-surface);
 	--zk-input-element-border-color: #ececec;
 	--zk-input-element-datebox-button-color: var(--zk-body-text-color);
-	--zk-input-element-hover-background-color: #7ac8ff;
+	--zk-input-element-hover-background-color: var(--zk-color-primary-light);
 	--zk-input-element-hover-icon-color: #fff;
 	--zk-input-element-checkbox-focus-border-color: #006af9;
 	--zk-input-element-checkbox-focus-color: #ffff08;

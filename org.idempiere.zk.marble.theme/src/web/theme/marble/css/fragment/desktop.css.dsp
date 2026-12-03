@@ -137,8 +137,8 @@
 	width: 28px;
 	height: 28px;
 	border-radius: 50%;
-	background-color: #0284c7;
-	color: #ffffff;
+	background-color: var(--zk-color-primary);
+	color: var(--zk-color-on-primary);
 	font-size: 11px;
 	font-weight: 600;
 	letter-spacing: 0.5px;
@@ -207,8 +207,8 @@
 	width: 40px;
 	height: 40px;
 	border-radius: 50%;
-	background-color: #0284c7;
-	color: #ffffff;
+	background-color: var(--zk-color-primary);
+	color: var(--zk-color-on-primary);
 	font-size: 15px;
 	font-weight: 600;
 	margin-right: 12px;
@@ -547,3 +547,8 @@
 	font-size: 18px;
 }
 
+<%-- Marble: the avatar letter takes the avatar's on-primary color (the generic .z-label color made it dark) --%>
+.desktop-header-user-avatar .z-label,
+.user-menu-avatar-big .z-label {
+	color: inherit;
+}
