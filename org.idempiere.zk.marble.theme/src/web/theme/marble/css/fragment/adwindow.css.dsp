@@ -234,6 +234,16 @@
 	border: none;
 	padding: 0;
 }
+<%-- pager below the tab's grid (v10 and iceblue_c have the same row): as tall as a grid row instead of
+     ZK 11's 40px (8px padding around 24px controls), with the window gutter at the sides. The grid
+     footer has no class of its own; the detail pane keeps its pager in its toolbar. --%>
+.z-vlayout-inner:has(> .adtab-grid) ~ .z-vlayout-inner > .z-div > .z-paging {
+	height: var(--zk-list-item-height);
+	padding: 0 var(--zk-window-gutter);
+}
+.z-vlayout-inner:has(> .adtab-grid) ~ .z-vlayout-inner > .z-div > .z-paging .z-paging-info {
+	right: var(--zk-window-gutter);
+}
 .adtab-grid .z-checkbox > input[type="checkbox"] {
 	font-size: var(--zk-icon-size-sm);
 	height: 14px;
