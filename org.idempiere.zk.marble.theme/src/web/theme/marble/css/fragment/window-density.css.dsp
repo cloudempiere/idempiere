@@ -1,11 +1,14 @@
-<%-- Marble: denser windows (forms, grids, info windows, processes) for data-entry work.
-     Marble's default control height is 40px (iceblue_c: 24px); its built-in compact density
-     (org.zkoss.theme.marble.density) applies to the whole page and also widens the side panels.
-     Here the density tokens are restated for the center tabs only. The aliases are resolved
-     where they are declared ([data-density] on <html>), so they are restated as well. --%>
-<%-- also the header global search (bandbox and its popup carry .global-search-box) --%>
-.desktop-tabpanel,
-.global-search-box {
+<%-- Marble: one density for the application content (windows, forms, grids, info windows, processes,
+     the home dashboard and the header global search). Marble's default control height is 40px
+     (iceblue_c: 24px); its built-in compact density (org.zkoss.theme.marble.density) applies to the whole
+     page and also widens the side panels. Here the density tokens are restated for one scope, used by
+     every rule below. The aliases are resolved where they are declared ([data-density] on <html>), so
+     they are restated as well.
+     Scope: :is(.desktop-tabpanel, .desktop-home-tabpanel, .global-search-box)
+       .desktop-tabpanel       window / form / process tabs
+       .desktop-home-tabpanel  home dashboard
+       .global-search-box      header search box and its popup --%>
+:is(.desktop-tabpanel, .desktop-home-tabpanel, .global-search-box) {
 	--zk-control-height-xs: 22px;
 	--zk-control-height-sm: 24px;
 	--zk-control-height-md: 28px;
@@ -44,18 +47,15 @@
 	--zk-tab-height: 36px;
 }
 <%-- Marble toolbar buttons are a fixed 36px (not a density token) --%>
-.desktop-tabpanel .z-toolbarbutton,
-.desktop-tabpanel .z-toolbar-content,
-.global-search-box .z-toolbarbutton {
+:is(.desktop-tabpanel, .desktop-home-tabpanel, .global-search-box) :is(.z-toolbarbutton, .z-toolbar-content) {
 	min-height: var(--zk-icon-button-size);
 }
-.desktop-tabpanel .z-toolbarbutton,
-.global-search-box .z-toolbarbutton {
+:is(.desktop-tabpanel, .desktop-home-tabpanel, .global-search-box) .z-toolbarbutton {
 	min-width: var(--zk-icon-button-size);
 	height: var(--zk-icon-button-size);
 }
 <%-- Marble text areas have min-height 80px; let the field's rows decide, as in iceblue_c --%>
-.desktop-tabpanel textarea.z-textbox {
+:is(.desktop-tabpanel, .desktop-home-tabpanel, .global-search-box) textarea.z-textbox {
 	min-height: 0px;
 	padding: 4px 8px;
 }

@@ -149,6 +149,6 @@ input[type="checkbox"]:focus {
 .z-listbox th .z-checkbox-content:empty {
 	display: none;
 }
-.desktop-tabpanel .z-select {
+:is(.desktop-tabpanel, .desktop-home-tabpanel, .global-search-box) .z-select {
 	min-height: var(--zk-input-height);
 }
