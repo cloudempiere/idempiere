@@ -11,6 +11,8 @@
 	--zk-color-primary: #0093F9;
 	
 	--zk-mask-background-color: #FFFFFF; /* #E0E1E3 */;
+	/* ZK 11: grids, listboxes and trees take their background from their own variable, no longer from the mask */
+	--zk-mesh-outer-background-color: #FFFFFF; /* #E0E1E3 */
 	--zk-mesh-cell-focus-box-shadow-color: transparent; /* var(--zk-color-primary); */
 	--zk-toolbar-button-background-color: transparent;
     --zk-toolbar-button-checked-color: #fff; /* var(--zk-text-color-default3); */
