@@ -34,6 +34,20 @@ tr.z-group {
 	display: inline-flex;
 	align-items: center;
 }
+<%-- Marble: header cell padding and arrow centred on the title (the arrow sat on the text baseline at the cell edge) --%>
+.z-group td.z-group-inner {
+	padding: 6px 8px 4px;
+}
+.z-group-header-body {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.z-group-header-body > .z-label {
+	flex: 0 0 auto;
+	overflow: visible;
+	text-overflow: clip;
+}
 .z-group-icon-close {
 	--_icon: url(${c:encodeURL('~./zul/img/icons/chevron-right.svg')});
 }
