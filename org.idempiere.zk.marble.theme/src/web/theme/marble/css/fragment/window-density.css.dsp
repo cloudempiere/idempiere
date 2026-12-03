@@ -55,3 +55,21 @@
 	min-height: 0px;
 	padding: 4px 8px;
 }
+<%-- window tab strip controls (home, tab list, collapse, help): Marble makes them 36px, taller than the
+     strip, so the hover circle covered the strip line; the line also stopped where they start --%>
+.desktop-tabbox > .window-container-toolbar {
+	box-sizing: border-box;
+	height: calc(var(--zk-tab-height) + 1px);
+	min-height: 0px;
+	align-items: center;
+	background-color: var(--zk-tab-bg);
+	border-bottom: 1px solid var(--zk-tab-border-color);
+}
+.desktop-tabbox > .window-container-toolbar > .z-toolbar-content {
+	min-height: 0px;
+}
+.window-container-toolbar-btn.z-toolbarbutton {
+	min-width: 28px;
+	min-height: 28px;
+	height: 28px;
+}
