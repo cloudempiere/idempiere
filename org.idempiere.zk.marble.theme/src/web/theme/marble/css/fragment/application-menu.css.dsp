@@ -180,6 +180,12 @@
      16px icon, 8px gap), striped instead of a line under each row, no column dividers --%>
 .global-search-tabpanel .z-listitem {
 	border: 0;
+	<%-- Marble fades the row background on hover (0.25s); while scrolling the pointer crosses many rows
+	     and the fading rows look like flicker, so the list changes state at once --%>
+	transition: none;
+}
+.global-search-tabpanel .fav-new-btn.z-toolbarbutton {
+	transition: none;
 }
 .global-search-tabpanel .z-listitem.z-listbox-odd {
 	background-color: var(--zk-list-stripe-background-color);
