@@ -503,11 +503,28 @@
 .desktop-menu-popup {
 	z-index: 9999;
 }
-<%-- bottom toolbar of application menu tree popup --%>
-.desktop-menu-toolbar {
-	verticle-align: middle; 
-	padding: 2px;
+<%-- bottom toolbar of application menu tree popup: one line above it (was the panel's, the toolbar's
+     top and bottom borders) and no table cell spacing around its controls --%>
+.desktop-menu-popup .z-panel-bottom {
+	border-top: 0;
+}
+.desktop-menu-toolbar.z-toolbar {
+	padding: var(--zk-spacing-2) 0 0;
+	border: 0;
 	border-top: 1px solid var(--zk-desktop-column-border-color);
+}
+<%-- Marble gives toolbars a 48px minimum height and buttons 36px; here the buttons are list rows high --%>
+.desktop-menu-toolbar.z-toolbar,
+.desktop-menu-toolbar > .z-toolbar-content {
+	min-height: 0;
+}
+.desktop-menu-toolbar .z-toolbarbutton {
+	min-height: 0;
+	height: var(--zk-list-item-height);
+	padding: 0 var(--zk-spacing-2);
+}
+.desktop-menu-toolbar .z-toolbarbutton [class*="z-icon-"] {
+	font-size: var(--zk-icon-size-md);
 }
 
 <%-- desktop window container --%>

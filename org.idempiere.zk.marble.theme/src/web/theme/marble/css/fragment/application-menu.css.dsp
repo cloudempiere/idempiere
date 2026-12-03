@@ -33,19 +33,19 @@
 	width: 14px;
 }
 .menu-href-newbtn.z-toolbarbutton [class^="z-icon-"] {
-	font-size: var(--zk-icon-size-xs);
+	font-size: var(--zk-icon-size-md);
 	color: var(--zk-appmenu-link-color);
 }
-<%-- New record button after a window in the menu tree: one small square control that fits the
-     20px tree row (Marble's toolbar button minimum is 36px, which made those rows 39px high) --%>
+<%-- New record button after a window in the menu tree: the same 24px control as in the global search
+     list (Marble's toolbar button minimum is 36px, which made those rows 39px high) --%>
 .menu-href-newbtn.z-toolbarbutton {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	box-sizing: border-box;
-	width: var(--zk-spacing-5);
+	width: var(--zk-spacing-6);
 	min-width: 0;
-	height: var(--zk-spacing-5);
+	height: var(--zk-spacing-6);
 	min-height: 0;
 	margin: 0;
 	padding: 0;
@@ -113,6 +113,32 @@
 .menu-panel .z-tree {
 	border: none !important;
 	width: 100%;
+}
+<%-- menu tree (header popup): rows as the global search list (row height, no lines, no hover fade,
+     New button at the right end), one 8px padding around the tree --%>
+.desktop-menu-popup > .z-popup-content {
+	padding: var(--zk-spacing-2);
+}
+.menu-panel .z-panelchildren {
+	padding: 0;
+}
+<%-- room for the scrollbar is kept, so the New buttons do not move when expanded folders need one --%>
+.menu-panel .z-tree-body {
+	scrollbar-gutter: stable;
+}
+.menu-panel .z-treerow {
+	border: 0;
+	transition: none;
+}
+.menu-panel .z-treerow > .z-treecell {
+	height: var(--zk-list-item-height);
+}
+.menu-panel .z-treecell-content {
+	align-items: center;
+}
+.menu-panel .menu-href-newbtn.z-toolbarbutton {
+	margin-left: auto;
+	margin-right: var(--zk-spacing-1);
 }
 
 <%-- global search (document and application menu) --%>
