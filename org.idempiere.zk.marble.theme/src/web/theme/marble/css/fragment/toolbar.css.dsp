@@ -1,3 +1,4 @@
+<%@ taglib uri="http://www.zkoss.org/dsp/web/core" prefix="c" %>
 <%-- z-toolbar customization --%>
 .toolbar {
 	padding: 0px;
@@ -167,4 +168,103 @@
 	color: inherit;
 	font-size: inherit;
 	font-weight: inherit;
+}
+
+<%-- Marble: window toolbar icons with a 2.5 stroke (Lucide's 2 is 1.5px at 18px, too thin to recognise at a glance).
+     Copies in images/toolbar-icons, see the LICENSE there; every other icon keeps ZK's originals (UX agenda IDW-18, W3). --%>
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Archive {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/archive.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Attachment {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/paperclip.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-AttributeForm {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/sliders-horizontal.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Chat {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/messages-square.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Copy {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/copy.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-CSVImport {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/file-spreadsheet.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Customize {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/columns.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Delete {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/minus.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Detail {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/chevron-down.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Export {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/cloud-download.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-FileImport {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/cloud-upload.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Find {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/search.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Help {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/circle-help.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Ignore {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/undo.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Label {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/tag.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Lock {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/unlock-keyhole.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Multi {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/table.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-New {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/plus.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Parent {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/chevron-up.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-PostIt {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/sticky-note.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Print {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/printer.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Process {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/cog.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Product {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/shopping-cart.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-QuickForm {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/list-check.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Refresh {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/refresh-cw.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Report {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/newspaper.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Request {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/square-check.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-Save {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/save.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-SaveCreate {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/square-plus.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-ShowMore {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/ellipsis-vertical.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-WorkFlow {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/git-branch.svg')});
+}
+.adwindow-toolbar .font-icon-toolbar-button .z-icon-ZoomAcross {
+	--_icon: url(${c:encodeURL('~./theme/marble/images/toolbar-icons/zoom-in.svg')});
 }
