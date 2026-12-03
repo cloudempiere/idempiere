@@ -478,3 +478,33 @@
 .fav-tree-panel .z-treecell-content > .z-tree-spacer:first-child {
 	width: 4px;
 }
+<%-- Marble: the caption is a flex row, so the fixed help popup (no offsets) sat over the title; drop it below the header --%>
+.dashboard-widget .dashboard-content-help-icon:hover ~ .dashboard-content-help-popup {
+	align-self: flex-start;
+	margin-top: 36px;
+	font-size: 12px;
+	font-weight: normal;
+}
+.dashboard-widget .dashboard-content-help-icon {
+	padding: 2px;
+}
+.dashboard-widget .dashboard-content-help-icon .z-icon-Help {
+	font-size: 14px;
+	color: var(--zk-color-on-surface-variant);
+}
+<%-- Marble: gadget toolbars (Recent Items, Calendar) had 13px + 16px side padding --%>
+.dashboard-widget .z-toolbar {
+	padding: 4px 4px 0px;
+}
+.dashboard-widget .z-toolbar-content {
+	padding: 0px;
+}
+<%-- Calendar gadget: ~24px day columns; smaller weekday headers so Mon/Tue/Wed do not run together --%>
+.dashboard-widget .z-calendars-month-header th.z-calendars-day-of-week {
+	font-size: 10px;
+	overflow: hidden;
+	text-overflow: clip;
+	padding-left: 0px;
+	padding-right: 0px;
+	text-align: center;
+}
