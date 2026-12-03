@@ -77,3 +77,21 @@
 .desktop-header-usersub {
 	color: var(--zk-text-secondary-color);
 }
+<%-- W3: separators between toolbar groups (edit | data | related and output | navigation | tools). Anchored on the
+     icon class, which does not depend on the language; a group whose first button is hidden for the role simply
+     shows no separator. Only direct toolbar children, so the overflow popup is not affected. The line is ::after,
+     because Marble draws the button's hover/focus state layer in ::before. The Label group gets its own line unless
+     the print format editor button (hidden by ZK with an inline display:none) is shown before it. --%>
+.adwindow-toolbar .z-toolbar-content > a.toolbar-button:is(:has(.z-icon-Attachment), :has(.z-icon-Parent), :has(.z-icon-th-list), :not(:has(.z-icon-th-list):not([style*="display:none"]) + *):has(.z-icon-Label)) {
+	position: relative;
+	margin-left: 13px;
+}
+.adwindow-toolbar .z-toolbar-content > a.toolbar-button:is(:has(.z-icon-Attachment), :has(.z-icon-Parent), :has(.z-icon-th-list), :not(:has(.z-icon-th-list):not([style*="display:none"]) + *):has(.z-icon-Label))::after {
+	content: '';
+	position: absolute;
+	left: -7px;
+	top: 6px;
+	bottom: 6px;
+	width: 1px;
+	background-color: var(--zk-color-outline-variant);
+}
