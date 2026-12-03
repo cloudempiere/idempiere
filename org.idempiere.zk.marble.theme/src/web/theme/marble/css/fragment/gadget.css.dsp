@@ -88,14 +88,13 @@
 .dashboard-widget .z-panelchildren {
 	background: var(--zk-gadget-panel-body-background-color, #ffffff);
 }
+<%-- Marble: one 6px margin on every side gives an equal 12px gutter between columns and rows
+     (was 4px top / 8px bottom / auto sides plus 5px cell padding and 5px hlayout spacing: 22px vs 10px) --%>
 .dashboard-widget {
-	margin-top: 4px;
-	margin-bottom: 8px;
-	margin-left: auto; 
-	margin-right: auto;
+	margin: 6px;
 	position: relative;
-	width: calc(100% - 6px);	
-	height: 100%;
+	width: calc(100% - 12px);
+	height: calc(100% - 12px);
 }
 .dashboard-widget-max {
 	margin: 0;
@@ -608,4 +607,8 @@
 }
 .dashboard-widget .views-box .z-toolbarbutton-content > [class*="z-icon-"] {
 	flex: 0 0 auto;
+}
+<%-- the gutter comes from the gadget margin only (the hlayout writes padding-right:5px inline on each cell) --%>
+.dashboard-row > .z-hlayout-inner {
+	padding: 0px !important;
 }
