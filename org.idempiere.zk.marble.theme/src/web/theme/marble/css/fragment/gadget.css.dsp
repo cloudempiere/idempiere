@@ -13,7 +13,7 @@
 }
 .z-panel-head .z-panel-header {
 	margin: 0;
-	padding: 8px 12px;
+	padding: var(--zk-spacing-2) var(--zk-spacing-3);
 	background: var(--zk-gadget-panel-header-background-color, #ffffff);
 	border-bottom: 1px solid var(--zk-gadget-panel-header-border-color, #f1f5f9);
 }
@@ -41,11 +41,11 @@
 .z-panel-icon {
 	font-size: var(--zk-icon-size-xs) !important;
 	color: var(--zk-gadget-panel-icon-color, #94a3b8) !important;
-	margin: 0 0 0 4px !important;
+	margin: 0 0 0 var(--zk-spacing-1) !important;
 	line-height: 1 !important;
 	border: 0px !important;
-	border-radius: 4px !important;
-	padding: 4px 6px !important;
+	border-radius: var(--zk-shape-corner-extra-small) !important;
+	padding: var(--zk-spacing-1) var(--zk-spacing-2) !important;
 	display: inline-flex !important;
 	align-items: center !important;
 	justify-content: center !important;
@@ -64,7 +64,7 @@
 }
 
 .dashboard-column {
-	padding: 2px 4px;
+	padding: 2px var(--zk-spacing-1);
 }
 
 .dashboard-widget.z-panel {
@@ -88,13 +88,13 @@
 .dashboard-widget .z-panelchildren {
 	background: var(--zk-gadget-panel-body-background-color, #ffffff);
 }
-<%-- Marble: one 6px margin on every side gives an equal 12px gutter between columns and rows
+<%-- Marble: half the gutter as margin on every side gives an equal gutter (12px) between columns and rows
      (was 4px top / 8px bottom / auto sides plus 5px cell padding and 5px hlayout spacing: 22px vs 10px) --%>
 .dashboard-widget {
-	margin: 6px;
+	margin: calc(var(--zk-gadget-gutter) / 2);
 	position: relative;
-	width: calc(100% - 12px);
-	height: calc(100% - 12px);
+	width: calc(100% - var(--zk-gadget-gutter));
+	height: calc(100% - var(--zk-gadget-gutter));
 }
 .dashboard-widget-max {
 	margin: 0;
@@ -111,9 +111,9 @@
 .desktop-left-column .dashboard-widget.z-panel:not(.dashboard-widget-max),
 .desktop-right-column .dashboard-widget.z-panel:not(.dashboard-widget-max) {
 	box-shadow: none;
-	border-radius: 6px;
-	margin: 2px auto 6px auto;
-	width: calc(100% - 8px);
+	border-radius: var(--zk-shape-card);
+	margin: 2px auto calc(var(--zk-gadget-gutter) / 2) auto;
+	width: calc(100% - var(--zk-spacing-2));
 }
 
 <%-- favourites gadget --%>
@@ -128,7 +128,7 @@
 }
 
 .favourites-box .z-hbox {
-	padding: 0px 4px;
+	padding: 0 var(--zk-spacing-1);
 	width: 100%; 
 }
 
@@ -140,8 +140,8 @@
 	font-size: var(--zk-icon-size-lg);
 }
 .fav-new-btn img {
-	height: 16px;
-	width: 16px;
+	height: var(--zk-icon-size-md);
+	width: var(--zk-icon-size-md);
 }
 
 <%-- recent items gadget --%>
@@ -178,7 +178,7 @@
 }
 .recentitems-box A.trash-toolbarbutton {
 	display: inline-block;
-	padding: 2px 11px;
+	padding: 2px var(--zk-spacing-3);
 	border: none;
 }
 .recentitems-box .z-toolbar .z-toolbar-content {
@@ -193,7 +193,7 @@
 <%-- embedded report content --%>
 .dashboard-report-iframe {
 	min-height:300px; 
-	border: 1px solid lightgray; 
+	border: 1px solid var(--zk-gadget-dashboard-widget-border-color); 
 	margin:auto;
 	width: 99%;
 }
@@ -202,10 +202,10 @@
 }
 .dashboard-report-toolbar .rowcount-label {
 	float: right;
-	padding: 5px;
+	padding: var(--zk-spacing-1);
 }
 .fill-mandatory-process-para-wrapper {
-    padding: 11px;
+    padding: var(--zk-spacing-3);
     display: flex;
     flex-direction: column;
     max-width: 500px;
@@ -214,8 +214,8 @@
 .fill-mandatory-process-para-text {
 	background: var(--zk-gadget-mandatory-process-background-color);
 	color: var(--zk-gadget-mandatory-process-text-color);
-    padding: 10px;
-    border-radius: 5px;
+    padding: var(--zk-spacing-3);
+    border-radius: var(--zk-shape-corner-extra-small);
     opacity: 90%;
 }
 
@@ -230,22 +230,22 @@
 }
 .views-box .z-toolbarbutton {
 	width: 100%;
-	padding: 4px 14px;
-	line-height: 24px;
+	padding: var(--zk-spacing-1) var(--zk-spacing-3);
+	line-height: var(--zk-spacing-6);
 }
 .views-box .z-toolbarbutton:hover {
 	background: var(--zk-gadget-recent-item-hover-background-color);
 	color: var(--zk-gadget-views-button-hover-text-color);
 }
 .views-box .link img {
-	height: 16px;
-	width: 16px;
+	height: var(--zk-icon-size-md);
+	width: var(--zk-icon-size-md);
 }
 .views-box .z-toolbarbutton [class^="z-icon"] {
 	text-align: center;
 }
 .views-box .z-toolbarbutton [class^="z-icon"]:before {
-	width: 16px;
+	width: var(--zk-icon-size-md);
 	display: inline-block;
 }
 .views-box .z-toolbarbutton .z-toolbarbutton-content {
@@ -256,7 +256,7 @@
 .activities-box {
 	width: 100%;
 	margin: auto;
-	padding: 0px 14px;
+	padding: 0 var(--zk-spacing-3);
 	cursor: pointer;
 }
 .activities-box .z-vbox {
@@ -280,16 +280,16 @@
 .performance-indicator-box {
 	background-color: var(--zk-gadget-performance-indicator-background-color); 
 	border: 1px solid var(--zk-gadget-performance-indicator-border-color); 
-	border-radius: 3px; 
+	border-radius: var(--zk-shape-corner-extra-small); 
 	cursor: pointer;
 }
 .performance-indicator-title {
 	text-align: center; 
 	background-color: var(--zk-gadget-performance-title-background-color); 
 	border: 1px solid var(--zk-gadget-performance-title-background-color);
-	padding-top: 4px; 
-	padding-bottom: 4px;
-	min-height: 48px;
+	padding-top: var(--zk-spacing-1); 
+	padding-bottom: var(--zk-spacing-1);
+	min-height: var(--zk-spacing-12);
 	width: 100%;
 	display: flex;  
 	justify-content: center;
@@ -353,19 +353,19 @@
  	justify-content: center;
  	align-items: center;
  	height: 100%;
- 	padding: 10px 0px;
+ 	padding: var(--zk-spacing-2) 0;
 }
 
 <%-- help gadget --%>
 .help-content
 {
-	padding: 5px;
+	padding: var(--zk-spacing-1);
 	font-size: var(--zk-typescale-body-small-size);
 	font-weight: var(--zk-font-weight-regular);
 	line-height: 1.3em;
 }
 .help-content p {
-	margin-bottom: 7px;
+	margin-bottom: var(--zk-spacing-2);
 }
 .mobile .help-content
 {
@@ -385,8 +385,8 @@
   width: 100%;
 }
 .fav-tree-btn {
-  margin-left: 5px !important;
-  padding: 3px 15px;
+  margin-left: var(--zk-spacing-1) !important;
+  padding: var(--zk-spacing-1) var(--zk-spacing-4);
 	border: 1px solid var(--zk-gadget-favorite-button-border-color);
 }
 .fav-folder-textbox {
@@ -396,18 +396,18 @@
   transform: rotate(180deg);
 }
 .fav-mobile-ctx-menu {
-  margin: 0px 5px;
-  padding: 0px 5px;
+  margin: 0 var(--zk-spacing-1);
+  padding: 0 var(--zk-spacing-1);
   vertical-align: middle;
 }
 <%-- favourites new button --%>
 .new-toolbarbutton.z-toolbarbutton {
-	padding: 2px 5px;
+	padding: 2px var(--zk-spacing-1);
 }
 
 <%-- help icon and popup for gadget --%>
 .dashboard-content-help-icon {
-	padding: 5px;
+	padding: var(--zk-spacing-1);
 	cursor: default;
 	visibility: hidden;
 }
@@ -421,8 +421,8 @@
 	display: inline-flex;
 	background: var(--zk-gadget-help-popup-background-color);
 	color: var(--zk-gadget-help-popup-text-color);
-	border-radius: 5px;
-	padding: 4px 7px;
+	border-radius: var(--zk-shape-corner-extra-small);
+	padding: var(--zk-spacing-1) var(--zk-spacing-2);
     position: fixed;
     z-index: 1800;
     max-width: 300px;
@@ -430,13 +430,7 @@
 .dashboard-content-help .z-popup-content {
 	background: var(--zk-gadget-help-popup-background-color);
 	color: var(--zk-gadget-help-popup-text-color);
-	border-radius: 5px;
-}
-.dashboard-widget .z-toolbar {
-    padding: 6px 13px 0px 13px;
-}
-.dashboard-widget .z-row-content {
-	padding: 1px 5px;
+	border-radius: var(--zk-shape-corner-extra-small);
 }
 
 .dashboard-widget .z-row-inner {
@@ -453,17 +447,17 @@
 
 <%-- Marble: tighter dashboard gadgets (Marble panel defaults: body 16px 16px 24px, header min-height 48px) --%>
 .dashboard-widget > .z-panel-body > .z-panelchildren {
-	padding: 8px 8px 12px;
+	padding: var(--zk-gadget-padding) var(--zk-gadget-padding) var(--zk-spacing-3);
 }
 .dashboard-widget .z-panel-header {
-	padding: 4px 8px 4px 12px;
-	min-height: 36px;
+	padding: var(--zk-spacing-1) var(--zk-spacing-2) var(--zk-spacing-1) var(--zk-spacing-3);
+	min-height: var(--zk-gadget-header-height);
 }
 .dashboard-widget .z-row-content {
 	padding: 1px 2px;
 }
 .dashboard-widget .activities-box {
-	padding: 0px 4px;
+	padding: 0 var(--zk-spacing-1);
 }
 <%-- Views: Marble centers toolbar button content; list the links left-aligned --%>
 .views-box .z-toolbarbutton,
@@ -472,17 +466,17 @@
 }
 .views-box .z-toolbarbutton {
 	width: 100%;
-	padding-left: 4px;
-	padding-right: 4px;
+	padding-left: var(--zk-spacing-1);
+	padding-right: var(--zk-spacing-1);
 }
 <%-- Favorites: only the first tree spacer (slot of the folder toggle) is reduced, folder nesting keeps its indent --%>
 .fav-tree-panel .z-treecell-content > .z-tree-spacer:first-child {
-	width: 4px;
+	width: var(--zk-spacing-1);
 }
 <%-- Marble: the caption is a flex row, so the fixed help popup (no offsets) sat over the title; drop it below the header --%>
 .dashboard-widget .dashboard-content-help-icon:hover ~ .dashboard-content-help-popup {
 	align-self: flex-start;
-	margin-top: 36px;
+	margin-top: var(--zk-gadget-header-height);
 	font-size: var(--zk-typescale-body-small-size);
 	font-weight: var(--zk-font-weight-regular);
 }
@@ -495,7 +489,7 @@
 }
 <%-- Marble: gadget toolbars (Recent Items, Calendar) had 13px + 16px side padding --%>
 .dashboard-widget .z-toolbar {
-	padding: 4px 4px 0px;
+	padding: var(--zk-spacing-1) var(--zk-spacing-1) 0;
 }
 .dashboard-widget .z-toolbar-content {
 	padding: 0px;
@@ -512,7 +506,7 @@
 <%-- Calendar gadget toolbar: buttons on the first row, "<- date range ->" on the second; the -3px margin made it overflow --%>
 .dashboard-widget .calendar-toolbar {
 	margin: 0px;
-	padding: 0px 0px 6px;
+	padding: 0 0 var(--zk-spacing-2);
 }
 .dashboard-widget .calendar-toolbar .float-left {
 	float: none;
@@ -522,7 +516,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 4px;
+	gap: var(--zk-spacing-1);
 	width: 100%;
 }
 .dashboard-widget .calendar-toolbar .z-hlayout-inner {
@@ -555,9 +549,9 @@
 	display: none;
 }
 .dashboard-widget .calendar-toolbar .z-button.btn-small {
-	padding: 0px 8px;
+	padding: 0 var(--zk-spacing-2);
 	min-height: 0px;
-	height: 26px;
+	height: var(--zk-spacing-6);
 	font-size: var(--zk-typescale-label-medium-size);
 }
 .dashboard-widget .calendar-toolbar .arrows .text {
@@ -586,7 +580,7 @@
 .dashboard-widget .z-calendars-month-header th.z-calendars-day-of-week {
 	color: var(--zk-color-on-surface-variant);
 }
-<%-- Marble: Views gadget as a compact link list: 24px rows, no layout spacing, long names wrap
+<%-- Marble: Views gadget as a compact link list: 24px rows (spacing-6), no layout spacing, long names wrap
      instead of overflowing the gadget (horizontal scrollbar) --%>
 <%-- the 5px spacing is an inline style written by the vlayout --%>
 .dashboard-widget .views-box .z-vlayout-inner {
@@ -595,16 +589,16 @@
 .dashboard-widget .views-box .z-toolbarbutton {
 	box-sizing: border-box;
 	width: 100%;
-	min-height: 24px;
+	min-height: var(--zk-spacing-6);
 	height: auto;
-	padding: 2px 4px;
+	padding: 2px var(--zk-spacing-1);
 	white-space: normal;
 }
 .dashboard-widget .views-box .z-toolbarbutton-content {
 	min-width: 0px;
 	white-space: normal;
 	text-align: left;
-	line-height: 20px;
+	line-height: var(--zk-spacing-5);
 	flex: 0 1 auto;
 }
 .dashboard-widget .views-box .z-toolbarbutton-content > [class*="z-icon-"] {

@@ -178,6 +178,10 @@
 	--zk-gadget-panel-icon-hover-color: var(--zk-color-on-surface);
 	--zk-gadget-panel-icon-hover-bg: #f1f5f9;
 	--zk-gadget-recent-item-text-color: var(--zk-body-text-color);
+	/* dashboard gadgets: gap between two gadgets, inner padding, header height */
+	--zk-gadget-gutter: var(--zk-spacing-3);
+	--zk-gadget-padding: var(--zk-spacing-2);
+	--zk-gadget-header-height: 36px;
 	/* start of a menu item link (icon) in the menu tree, Favorites and Recent Items */
 	--zk-menu-item-indent: var(--zk-spacing-2);
 	--zk-gadget-recent-item-hover-background-color: #f1f5f9;
