@@ -544,7 +544,8 @@ public class MenuSearchController implements EventListener<Event>{
 	 * @param completedCallback callback invoked after the search has completed, null if not needed
 	 */
 	public void search(String value, Runnable completedCallback) {
-		listbox.setModel((ListModel<?>)null);
+		// keep the current results until the new ones replace them: clearing the list first showed
+		// the empty list for one round trip, and the new rows then pushed it down (layout shift)
 		Events.echoEvent(ON_SEARCH_ECHO_EVENT, layout, new SearchEventData(value, completedCallback));
 	}
 	
