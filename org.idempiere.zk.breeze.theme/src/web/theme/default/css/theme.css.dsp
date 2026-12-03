@@ -133,8 +133,13 @@ table.z-vbox > tbody > tr > td > table {
      the z-icon-* classes. There is no ZK 11 Breeze jar, and Breeze 10.3 expects that layer
      in zul. The ZK 11 iceblue_c jar, always installed, carries it: include its classes,
      then point the fonts at its files (its own rules resolve against the current theme,
-     which has no font files; a later rule with the same descriptors wins). --%>
+     which has no font files; a later rule with the same descriptors wins).
+     The classes go in a cascade layer: loaded after ZK's own CSS, their base rule
+     (display: inline-block on every z-icon-*) would otherwise show elements ZK hides,
+     such as the panel drag handle. Unlayered rules always win over a layer. --%>
+@layer idempiere-icon-layer {
 <c:include page="~./iceblue_c/zul/font/font-awesome.css.dsp" />
+}
 @font-face {
 	font-family: 'ZK85Icons';
 	font-weight: normal;
