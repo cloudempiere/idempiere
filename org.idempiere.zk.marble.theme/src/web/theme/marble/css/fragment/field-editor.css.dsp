@@ -290,3 +290,14 @@ span.grid-combobox-editor {
   	border: 1px solid var(--zk-field-editor-fullsize-image-border-color);
   	background: var(--zk-field-editor-fullsize-image-background-color);
 }
+
+<%-- Marble: checkbox labels are nowrap by default and overflow into the next form cell; wrap them like iceblue_c --%>
+.adwindow-form .z-checkbox,
+.adwindow-form .z-checkbox > label,
+.adwindow-form .z-checkbox-content {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+.adwindow-form .z-checkbox {
+	align-items: flex-start;
+}

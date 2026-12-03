@@ -1,3 +1,4 @@
+<%@ taglib uri="http://www.zkoss.org/dsp/web/core" prefix="c" %>
 tr.z-group {
 	background: var(--zk-group-row-background-color) repeat-x 0 0;
 }
@@ -28,21 +29,26 @@ tr.z-group {
     line-height: 24px;
 }
 
+/* Marble: no icon font, draw the group arrow as an SVG mask (same as z-icon-*) */
 .z-group-icon {
+	display: inline-flex;
+	align-items: center;
+}
+.z-group-icon-close {
+	--_icon: url(${c:encodeURL('~./zul/img/icons/chevron-right.svg')});
+}
+.z-group-icon-open {
+	--_icon: url(${c:encodeURL('~./zul/img/icons/chevron-down.svg')});
+}
+.z-group-icon-close::before,
+.z-group-icon-open::before {
+	content: '';
 	display: inline-block;
-	font-family: var(--zk-icon-font-family);
-	font-weight: normal;
-	font-style: normal;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-}
-.z-group-icon-close:before {
-	content: "\f0da";
-	font-weight: 900;
-}
-.z-group-icon-open:before {
-	content: "\f0d7";
-	font-weight: 900;
+	width: 1em;
+	height: 1em;
+	background-color: currentColor;
+	-webkit-mask: var(--_icon) center / contain no-repeat;
+	mask: var(--_icon) center / contain no-repeat;
 }
 
 div.z-listbox-body .z-listgroup-header {
