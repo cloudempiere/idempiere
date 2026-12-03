@@ -184,6 +184,8 @@
 	--zk-gadget-header-height: 36px;
 	/* one row height for list gadgets (Favorites, Recent Items, Views, Activities) */
 	--zk-gadget-item-height: var(--zk-list-item-height);
+	/* every other row of a plain list (global search menu results): a stripe instead of a row line */
+	--zk-list-stripe-background-color: color-mix(in srgb, var(--zk-color-on-surface) 4%, transparent);
 	/* start of a menu item link (icon) in the menu tree, Favorites and Recent Items */
 	--zk-menu-item-indent: var(--zk-spacing-2);
 	--zk-gadget-recent-item-hover-background-color: #f1f5f9;

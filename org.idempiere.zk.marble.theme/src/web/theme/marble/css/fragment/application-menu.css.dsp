@@ -176,19 +176,55 @@
 .global-search-tabpanel .highlight {
 	background-color: var(--zk-appmenu-highlight-background-color);
 }
-<%-- application menu search result list item --%>
-.menu-search-list-toolbar-cell.z-listcell > div.z-listcell-content {
-	display: inline-flex; 
-	align-items: center;
-	justify-content: center;
+<%-- global search, Menu tab (MenuSearchController listbox): rows as the dashboard lists (row height,
+     16px icon, 8px gap), striped instead of a line under each row, no column dividers --%>
+.global-search-tabpanel .z-listitem {
+	border: 0;
 }
-.menu-search-list-toolbar-cell.z-listcell .fav-new-btn.z-toolbarbutton [class^="z-icon-"] {
+.global-search-tabpanel .z-listitem.z-listbox-odd {
+	background-color: var(--zk-list-stripe-background-color);
+}
+.global-search-tabpanel .z-listcell {
+	height: var(--zk-list-item-height);
+	padding: 0;
+	border: 0;
+}
+<%-- icon, then the label; the cell writes a space between them (and highlighted search text as
+     separate labels), so the label pieces keep their spaces and the icon margin sets the gap --%>
+.global-search-tabpanel .z-listcell:not(.menu-search-list-toolbar-cell) > .z-listcell-content {
+	display: flex;
+	align-items: center;
+	padding: 0 var(--zk-spacing-2);
+	line-height: var(--zk-spacing-5);
+}
+.global-search-tabpanel .z-listcell-content > [class*="z-icon-"] {
+	flex: 0 0 auto;
+	width: var(--zk-icon-size-md);
+	margin-right: var(--zk-spacing-2);
 	font-size: var(--zk-icon-size-md);
 }
-.menu-search-list-toolbar-cell .fav-new-btn {
-	padding: 0px;
-    border-left: 0px;
-    border-right: 0px;
+.global-search-tabpanel .z-listcell-content > .z-label {
+	white-space: pre-wrap;
+}
+<%-- New and favourite buttons: one small control, centred in its column --%>
+.menu-search-list-toolbar-cell.z-listcell > .z-listcell-content {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+}
+.menu-search-list-toolbar-cell .fav-new-btn.z-toolbarbutton {
+	box-sizing: border-box;
+	width: var(--zk-control-height-sm);
+	min-width: 0;
+	height: var(--zk-control-height-sm);
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--zk-shape-button);
+}
+.menu-search-list-toolbar-cell .fav-new-btn.z-toolbarbutton [class*="z-icon-"] {
+	font-size: var(--zk-icon-size-md);
 }
 
 <%-- dropdown menu item --%>

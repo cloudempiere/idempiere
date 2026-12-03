@@ -85,19 +85,6 @@
 .z-bandbox-popup.global-search-box > .z-bandpopup {
 	padding: 8px;
 }
-<%-- global search results: small row buttons, no column dividers --%>
-.global-search-box .z-listcell .z-toolbarbutton {
-	min-width: 24px;
-	min-height: 24px;
-	height: 24px;
-}
-.global-search-box .z-listcell {
-	border-left: none;
-	padding: 0px 2px;
-}
-.global-search-box .z-listcell-content {
-	vertical-align: middle;
-}
 <%-- header: the menu tree button next to the search box gets the same height --%>
 .desktop-header-left .z-button.btn-small {
 	min-height: 28px;
