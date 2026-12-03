@@ -1,10 +1,10 @@
 <%-- Marble: typography and spacing consistency (UX audit 2026-12-03).
-     Text size follows the screen-size tiers in theme.css.dsp (11/12/13/14px); --zk-font-size is the current tier.
-     The tier rule ([class*="z-"]:not(...):not(...)) has specificity 0,3,0, so the size rules below use at
-     least 0,3,0; this fragment is included after it, so equal specificity wins. --%>
+     Sizes follow Marble's type scale: body text --zk-font-size (body-medium, 13px), titles title-small (14px).
+     The base size rule in theme.css.dsp ([class*="z-"]:not(...):not(...)) has specificity 0,3,0, so the size
+     rules below use at least 0,3,0; this fragment is included after it, so equal specificity wins. --%>
 :root {
-	<%-- titles one step above body text: hierarchy by size and weight, not by weight alone --%>
-	--zk-title-font-size: calc(var(--zk-font-size, var(--zk-screen-font-size-medium)) + 2px);
+	<%-- titles one step above body text (title-small): hierarchy by size and weight, not by weight alone --%>
+	--zk-title-font-size: var(--zk-typescale-title-small-size);
 	--zk-title-font-weight: 600;
 	<%-- one left gutter for window chrome: tab title, status line, detail area --%>
 	--zk-window-gutter: 8px;
@@ -42,3 +42,17 @@
 	margin-left: 1px;
 }
 
+
+<%-- Grid display cells: read-only, not disabled. Checkbox values stay fully legible (Marble fades disabled
+     controls to 38%); checked uses the primary color like the form. Truly read-only form fields keep the
+     disabled look. --%>
+.adtab-grid .z-checkbox-disabled > .z-checkbox-mold {
+	opacity: 1;
+}
+.adtab-grid .z-checkbox-disabled.z-checkbox-off > .z-checkbox-mold {
+	border-color: var(--zk-color-on-surface-variant);
+}
+.adtab-grid .z-checkbox-disabled.z-checkbox-on > .z-checkbox-mold {
+	background-color: var(--zk-color-primary);
+	border-color: transparent;
+}

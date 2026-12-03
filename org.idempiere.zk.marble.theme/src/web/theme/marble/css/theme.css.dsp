@@ -4,7 +4,8 @@
 
 :root {
 	/* Core CSS variables */
-	--zk-base-font-size: 12px;
+	<%-- Marble: one type scale; body text is Marble's body-medium (13px) on every screen size --%>
+	--zk-base-font-size: var(--zk-typescale-body-medium-size);
 	--zk-base-title-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 	--zk-base-content-font-family: var(--zk-base-title-font-family);
 
@@ -25,10 +26,11 @@
     --zk-body-text-color: var(--zk-color-on-surface);
     --zk-icon-font-family: FontAwesome;
 
-	--zk-screen-font-size-x-large: 14px;
-    --zk-screen-font-size-large: 13px;
+	<%-- kept for plugin CSS that uses them; Marble has one body size (no screen-width tiers) --%>
+	--zk-screen-font-size-x-large: var(--zk-base-font-size);
+    --zk-screen-font-size-large: var(--zk-base-font-size);
     --zk-screen-font-size-medium: var(--zk-base-font-size);
-    --zk-screen-font-size-small: 11px;
+    --zk-screen-font-size-small: var(--zk-base-font-size);
     --zk-mobile-font-size: 15px;
 
 	--zk-attachment-drag-border-color: #3fb900;
@@ -257,37 +259,14 @@ html,body {
 [class*="z-"]:not([class*="z-icon-"]):not([class*="z-group-icon-"]) {
 	font-family: var(--zk-base-content-font-family);
 }
-@media screen and (min-device-width: 2500px) {
-	[class*="z-"]:not([class*="z-icon-"]):not([class*="z-group-icon-"]) {
-		font-size: var(--zk-screen-font-size-x-large);
-	}
-	:root {
-		--zk-font-size: var(--zk-screen-font-size-x-large);
-	}
+<%-- Marble: one text size for all ZK components, from Marble's type scale. The screen-width tiers inherited
+     from iceblue_c (11/12/13/14px by max-device-width, i.e. by monitor, not window) are dropped: users who
+     want larger text use browser zoom (WCAG 1.4.4). --%>
+:root {
+	--zk-font-size: var(--zk-base-font-size);
 }
-@media screen and (max-device-width: 2499px) {
-	[class*="z-"]:not([class*="z-icon-"]):not([class*="z-group-icon-"]) {
-		font-size: var(--zk-screen-font-size-large);
-	}
-	:root {
-		--zk-font-size: var(--zk-screen-font-size-large);
-	}
-}
-@media screen and (max-device-width: 1899px) {
-	[class*="z-"]:not([class*="z-icon-"]):not([class*="z-group-icon-"]) {
-		font-size: var(--zk-screen-font-size-medium);
-	}
-	:root {
-		--zk-font-size: var(--zk-screen-font-size-medium);
-	}
-}
-@media screen and (max-device-width: 1399px) {
-	[class*="z-"]:not([class*="z-icon-"]):not([class*="z-group-icon-"]) {
-		font-size: var(--zk-screen-font-size-small);
-	}
-	:root {
-		--zk-font-size: var(--zk-screen-font-size-small);
-	}
+[class*="z-"]:not([class*="z-icon-"]):not([class*="z-group-icon-"]) {
+	font-size: var(--zk-font-size);
 }
 
 <%-- Mobile/Tablet --%>
