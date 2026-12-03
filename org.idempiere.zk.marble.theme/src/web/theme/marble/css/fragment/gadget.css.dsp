@@ -508,3 +508,63 @@
 	padding-right: 0px;
 	text-align: center;
 }
+<%-- Calendar gadget toolbar: buttons on the first row, "<- date range ->" on the second; the -3px margin made it overflow --%>
+.dashboard-widget .calendar-toolbar {
+	margin: 0px;
+	padding: 0px 0px 6px;
+}
+.dashboard-widget .calendar-toolbar .float-left {
+	float: none;
+	width: 100%;
+}
+.dashboard-widget .calendar-toolbar .z-hlayout {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	width: 100%;
+}
+.dashboard-widget .calendar-toolbar .z-hlayout-inner {
+	padding: 0px;
+}
+.dashboard-widget .calendar-toolbar .z-hlayout-inner:nth-child(3),
+.dashboard-widget .calendar-toolbar .z-hlayout-inner:nth-child(3) > .z-div {
+	display: contents;
+}
+.dashboard-widget .calendar-toolbar .z-hlayout::after {
+	content: '';
+	flex-basis: 100%;
+	order: 4;
+}
+.dashboard-widget .calendar-toolbar .z-hlayout-inner:nth-child(3) > .z-div > :nth-child(1) { order: 1; }
+.dashboard-widget .calendar-toolbar .z-hlayout-inner:nth-child(3) > .z-div > :nth-child(4) { order: 2; }
+.dashboard-widget .calendar-toolbar .z-hlayout-inner:nth-child(3) > .z-div > :nth-child(5) { order: 3; }
+.dashboard-widget .calendar-toolbar .z-hlayout-inner:nth-child(1) { order: 5; }
+.dashboard-widget .calendar-toolbar .z-hlayout-inner:nth-child(3) > .z-div > .z-label {
+	order: 6;
+	flex: 1 1 0px;
+	min-width: 0px;
+	text-align: center;
+	white-space: normal;
+	font-size: 11px;
+	color: var(--zk-color-on-surface-variant);
+}
+.dashboard-widget .calendar-toolbar .z-hlayout-inner:nth-child(2) { order: 7; }
+.dashboard-widget .calendar-toolbar .z-separator {
+	display: none;
+}
+.dashboard-widget .calendar-toolbar .z-button.btn-small {
+	padding: 0px 8px;
+	min-height: 0px;
+	height: 26px;
+	font-size: 12px;
+}
+.dashboard-widget .calendar-toolbar .arrows .text {
+	padding: 2px;
+}
+<%-- Days outside the month: muted text instead of a filled gray badge (today keeps its badge) --%>
+.dashboard-widget .z-calendars-month-date-off .z-calendars-month-date-cnt {
+	background: transparent;
+	color: var(--zk-color-on-surface-variant);
+	opacity: 0.6;
+}
