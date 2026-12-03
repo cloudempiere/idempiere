@@ -1,3 +1,4 @@
+<%@ taglib uri="http://www.zkoss.org/dsp/web/core" prefix="c" %>
 <%-- Marble: typography and spacing consistency (UX audit 2026-12-03).
      Sizes follow Marble's type scale: body text --zk-font-size (body-medium, 13px), titles title-small (14px).
      The base size rule in theme.css.dsp has zero specificity (:where), so these rules apply as written. --%>
@@ -52,9 +53,17 @@
 .adtab-grid .z-checkbox-disabled.z-checkbox-off > .z-checkbox-mold {
 	border-color: rgba(0, 0, 0, var(--zk-state-disabled-opacity));
 }
+<%-- checked read-only values are quiet: a secondary-text tick in the outline box, no brand fill, so a grid of
+     Yes values does not turn blue. The brand fill stays for checkboxes that can be clicked (the row being
+     edited, forms). The tick is Marble's own image, used as a mask so it takes the text color. --%>
 .adtab-grid .z-checkbox-disabled.z-checkbox-on > .z-checkbox-mold {
-	background-color: var(--zk-color-primary);
-	border-color: transparent;
+	background-color: transparent;
+	border-color: var(--zk-color-outline);
+}
+.adtab-grid .z-checkbox-disabled.z-checkbox-on > .z-checkbox-mold::after {
+	background: var(--zk-text-secondary-color);
+	-webkit-mask: url(${c:encodeURL('~./zul/img/marble/checkbox-check.svg')}) center / contain no-repeat;
+	mask: url(${c:encodeURL('~./zul/img/marble/checkbox-check.svg')}) center / contain no-repeat;
 }
 
 <%-- UX agenda (Linear IDW-18): grid and window readability --%>

@@ -244,6 +244,11 @@
 .z-vlayout-inner:has(> .adtab-grid) ~ .z-vlayout-inner > .z-div > .z-paging .z-paging-info {
 	right: var(--zk-window-gutter);
 }
+<%-- the row being edited draws its checkbox as an editor 96% wide (Java); centre the box in it, as in the
+     read-only rows --%>
+.adtab-grid .z-row .z-checkbox {
+	justify-content: center;
+}
 .adtab-grid > .z-grid-header > table > tbody > tr.z-columns > th.z-column > .z-column-content {
 	text-overflow: ellipsis;	
 }
