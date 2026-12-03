@@ -449,3 +449,32 @@
 	white-space: normal;
 	overflow-wrap: anywhere;
 }
+
+<%-- Marble: tighter dashboard gadgets (Marble panel defaults: body 16px 16px 24px, header min-height 48px) --%>
+.dashboard-widget > .z-panel-body > .z-panelchildren {
+	padding: 8px 8px 12px;
+}
+.dashboard-widget .z-panel-header {
+	padding: 4px 8px 4px 12px;
+	min-height: 36px;
+}
+.dashboard-widget .z-row-content {
+	padding: 1px 2px;
+}
+.dashboard-widget .activities-box {
+	padding: 0px 4px;
+}
+<%-- Views: Marble centers toolbar button content; list the links left-aligned --%>
+.views-box .z-toolbarbutton,
+.views-box .z-toolbarbutton-content {
+	justify-content: flex-start;
+}
+.views-box .z-toolbarbutton {
+	width: 100%;
+	padding-left: 4px;
+	padding-right: 4px;
+}
+<%-- Favorites: only the first tree spacer (slot of the folder toggle) is reduced, folder nesting keeps its indent --%>
+.fav-tree-panel .z-treecell-content > .z-tree-spacer:first-child {
+	width: 4px;
+}
