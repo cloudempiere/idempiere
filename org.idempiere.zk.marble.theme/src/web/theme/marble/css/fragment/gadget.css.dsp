@@ -163,8 +163,9 @@
 .recentitems-box A {
 	display: block;
 	/* + 1px: the tree cell padding, so the icons line up with Favorites */
-	padding: 2px 14px 2px calc(var(--zk-menu-item-indent) + 1px);
- 	line-height: 24px;
+	padding: 0 var(--zk-spacing-3) 0 calc(var(--zk-menu-item-indent) + 1px);
+	/* one row per item, as tall as a grid or dropdown row */
+	line-height: var(--zk-list-item-height);
 	color: var(--zk-gadget-recent-item-text-color) !important;
 }
 .recentitems-box A.menu-href:hover {
