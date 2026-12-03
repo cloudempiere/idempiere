@@ -6,7 +6,7 @@ tr.z-group {
 .z-group-header .z-label {
 	color: var(--zk-group-header-text-color);
 	width: auto;
-	font-weight: bold;
+	font-weight: 600; <%-- Marble: three weights (400/500/600); bold 700 was used only here --%>
 	font-size: 11px;
 }
 

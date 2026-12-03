@@ -261,20 +261,32 @@ html,body {
 	[class*="z-"]:not([class*="z-icon-"]):not([class*="z-group-icon-"]) {
 		font-size: var(--zk-screen-font-size-x-large);
 	}
+	:root {
+		--zk-font-size: var(--zk-screen-font-size-x-large);
+	}
 }
 @media screen and (max-device-width: 2499px) {
 	[class*="z-"]:not([class*="z-icon-"]):not([class*="z-group-icon-"]) {
 		font-size: var(--zk-screen-font-size-large);
+	}
+	:root {
+		--zk-font-size: var(--zk-screen-font-size-large);
 	}
 }
 @media screen and (max-device-width: 1899px) {
 	[class*="z-"]:not([class*="z-icon-"]):not([class*="z-group-icon-"]) {
 		font-size: var(--zk-screen-font-size-medium);
 	}
+	:root {
+		--zk-font-size: var(--zk-screen-font-size-medium);
+	}
 }
 @media screen and (max-device-width: 1399px) {
 	[class*="z-"]:not([class*="z-icon-"]):not([class*="z-group-icon-"]) {
 		font-size: var(--zk-screen-font-size-small);
+	}
+	:root {
+		--zk-font-size: var(--zk-screen-font-size-small);
 	}
 }
 
@@ -356,6 +368,8 @@ table.z-vbox > tbody > tr > td > table {
 <c:include page="fragment/window-size.css.dsp" />
 
 <c:include page="fragment/window-density.css.dsp" />
+
+<c:include page="fragment/typography-spacing.css.dsp" />
 
 <c:include page="fragment/font-icons.css.dsp" />
 
