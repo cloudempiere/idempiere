@@ -249,6 +249,12 @@
 .adtab-grid .z-row .z-checkbox {
 	justify-content: center;
 }
+<%-- a header cell with only the select-all checkbox: the box's hover circle reaches 7px beyond it, so the
+     22px cell overflows and showed a clipped ellipsis next to the box --%>
+:is(.z-column-content, .z-listheader-content):has(> .z-checkbox),
+.adtab-grid > .z-grid-header > table > tbody > tr.z-columns > th.z-column > .z-column-content:has(> .z-checkbox) {
+	text-overflow: clip;
+}
 .adtab-grid > .z-grid-header > table > tbody > tr.z-columns > th.z-column > .z-column-content {
 	text-overflow: ellipsis;	
 }
