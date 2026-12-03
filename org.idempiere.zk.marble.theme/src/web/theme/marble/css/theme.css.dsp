@@ -182,6 +182,8 @@
 	--zk-gadget-gutter: var(--zk-spacing-3);
 	--zk-gadget-padding: var(--zk-spacing-2);
 	--zk-gadget-header-height: 36px;
+	/* one row height for list gadgets (Favorites, Recent Items, Views, Activities) */
+	--zk-gadget-item-height: var(--zk-list-item-height);
 	/* start of a menu item link (icon) in the menu tree, Favorites and Recent Items */
 	--zk-menu-item-indent: var(--zk-spacing-2);
 	--zk-gadget-recent-item-hover-background-color: #f1f5f9;

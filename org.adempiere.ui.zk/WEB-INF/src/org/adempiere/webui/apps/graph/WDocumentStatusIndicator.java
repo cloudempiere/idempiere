@@ -29,7 +29,9 @@
 
 package org.adempiere.webui.apps.graph;
 
+import org.adempiere.webui.LayoutUtils;
 import org.adempiere.webui.apps.AEnv;
+import org.adempiere.webui.component.GadgetList;
 import org.adempiere.webui.component.Label;
 import org.adempiere.webui.component.Messagebox;
 import org.adempiere.webui.component.Panel;
@@ -48,7 +50,6 @@ import org.compiere.util.Env;
 import org.zkoss.zk.ui.event.Event;
 import org.zkoss.zk.ui.event.EventListener;
 import org.zkoss.zk.ui.event.Events;
-import org.zkoss.zul.Div;
 
 /**
  * 	Document Status ({@link MDocumentStatus}) Indicator
@@ -81,6 +82,7 @@ public class WDocumentStatusIndicator extends Panel implements EventListener<Eve
 
 		init();
 		this.setSclass("activities-box");
+		LayoutUtils.addSclass(GadgetList.ITEM_SCLASS, this);
 		
 		if (!lazy) 
 		{
@@ -108,8 +110,6 @@ public class WDocumentStatusIndicator extends Panel implements EventListener<Eve
 	 */
 	private void init()
 	{
-		Div div = new Div();
-		appendChild(div);
 		nameLabel = new Label();
 		nameLabel.setText(m_documentStatus.get_Translation(MDocumentStatus.COLUMNNAME_Name) + ": ");
 		StringBuilder tooltip = new StringBuilder();
@@ -121,9 +121,9 @@ public class WDocumentStatusIndicator extends Panel implements EventListener<Eve
 			tooltip.append(m_documentStatus.get_Translation(MDocumentStatus.COLUMNNAME_Help));
 		}
 		nameLabel.setTooltiptext(tooltip.toString());
-		div.appendChild(nameLabel);
+		appendChild(nameLabel);
 		statusLabel = new Label();		
-		div.appendChild(statusLabel);
+		appendChild(statusLabel);
 		decorateNameLabel();
 		decorateStatusLabel();
 

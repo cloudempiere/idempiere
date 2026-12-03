@@ -155,24 +155,6 @@
 	padding: 0px;
 }
 
-.recentitems-box .menu-href [class^="z-icon-"] {
-	font-size: var(--zk-icon-size-xs) !important;
-	color: var(--zk-gadget-recent-item-text-color);
-}
-
-.recentitems-box A {
-	display: block;
-	/* + 1px: the tree cell padding, so the icons line up with Favorites */
-	padding: 0 var(--zk-spacing-3) 0 calc(var(--zk-menu-item-indent) + 1px);
-	/* one row per item, as tall as a grid or dropdown row */
-	line-height: var(--zk-list-item-height);
-	color: var(--zk-gadget-recent-item-text-color) !important;
-}
-.recentitems-box A.menu-href:hover {
-	background: var(--zk-gadget-recent-item-hover-background-color);
-	text-decoration: none !important;
-}
-
 .recentitems-box .z-toolbar-start {
 	float: right;
 }
@@ -225,33 +207,6 @@
 	margin: auto;
 	padding: 2px 0px 2px 0px;
 }
-.views-box .z-vbox {
-	width: 100%;
-}
-.views-box .z-toolbarbutton {
-	width: 100%;
-	padding: var(--zk-spacing-1) var(--zk-spacing-3);
-	line-height: var(--zk-spacing-6);
-}
-.views-box .z-toolbarbutton:hover {
-	background: var(--zk-gadget-recent-item-hover-background-color);
-	color: var(--zk-gadget-views-button-hover-text-color);
-}
-.views-box .link img {
-	height: var(--zk-icon-size-md);
-	width: var(--zk-icon-size-md);
-}
-.views-box .z-toolbarbutton [class^="z-icon"] {
-	text-align: center;
-}
-.views-box .z-toolbarbutton [class^="z-icon"]:before {
-	width: var(--zk-icon-size-md);
-	display: inline-block;
-}
-.views-box .z-toolbarbutton .z-toolbarbutton-content {
-	justify-content: left;
-}
-
 <%-- activities gadget --%>
 .activities-box {
 	width: 100%;
@@ -404,7 +359,15 @@
 .new-toolbarbutton.z-toolbarbutton {
 	padding: 2px var(--zk-spacing-1);
 }
-
+<%-- Favorites: the "+" button sets the row height; it is a square of the gadget item height --%>
+.fav-tree-panel .new-toolbarbutton.z-toolbarbutton {
+	box-sizing: border-box;
+	min-width: var(--zk-gadget-item-height);
+	min-height: 0;
+	height: var(--zk-gadget-item-height);
+	padding: 0;
+	justify-content: center;
+}
 <%-- help icon and popup for gadget --%>
 .dashboard-content-help-icon {
 	padding: var(--zk-spacing-1);
@@ -455,19 +418,6 @@
 }
 .dashboard-widget .z-row-content {
 	padding: 1px 2px;
-}
-.dashboard-widget .activities-box {
-	padding: 0 var(--zk-spacing-1);
-}
-<%-- Views: Marble centers toolbar button content; list the links left-aligned --%>
-.views-box .z-toolbarbutton,
-.views-box .z-toolbarbutton-content {
-	justify-content: flex-start;
-}
-.views-box .z-toolbarbutton {
-	width: 100%;
-	padding-left: var(--zk-spacing-1);
-	padding-right: var(--zk-spacing-1);
 }
 <%-- Favorites: only the first tree spacer (slot of the folder toggle) is reduced, folder nesting keeps its indent --%>
 .fav-tree-panel .z-treecell-content > .z-tree-spacer:first-child {
@@ -564,12 +514,7 @@
 	opacity: 0.6;
 }
 
-<%-- Marble: one text style in the Activities and Views gadgets. Views links had Marble's medium weight,
-     Activities labels a hard-coded black from Java (counts above zero stay red) --%>
-.dashboard-widget .views-box .z-toolbarbutton,
-.dashboard-widget .views-box .z-toolbarbutton-content {
-	font-weight: var(--zk-font-weight-regular);
-}
+<%-- Marble: document status names had a hard-coded black from Java (counts above zero stay red) --%>
 .dashboard-widget .activities-box .z-label[style*="color:#000000"] {
 	color: var(--zk-body-text-color) !important;
 }
@@ -580,31 +525,56 @@
 .dashboard-widget .z-calendars-month-header th.z-calendars-day-of-week {
 	color: var(--zk-color-on-surface-variant);
 }
-<%-- Marble: Views gadget as a compact link list: 24px rows (spacing-6), no layout spacing, long names wrap
-     instead of overflowing the gadget (horizontal scrollbar) --%>
-<%-- the 5px spacing is an inline style written by the vlayout --%>
-.dashboard-widget .views-box .z-vlayout-inner {
-	padding-bottom: 0px !important;
-}
-.dashboard-widget .views-box .z-toolbarbutton {
-	box-sizing: border-box;
-	width: 100%;
-	min-height: var(--zk-spacing-6);
-	height: auto;
-	padding: 2px var(--zk-spacing-1);
-	white-space: normal;
-}
-.dashboard-widget .views-box .z-toolbarbutton-content {
-	min-width: 0px;
-	white-space: normal;
-	text-align: left;
-	line-height: var(--zk-spacing-5);
-	flex: 0 1 auto;
-}
-.dashboard-widget .views-box .z-toolbarbutton-content > [class*="z-icon-"] {
-	flex: 0 0 auto;
-}
 <%-- the gutter comes from the gadget margin only (the hlayout writes padding-right:5px inline on each cell) --%>
 .dashboard-row > .z-hlayout-inner {
 	padding: 0px !important;
+}
+
+<%-- List gadgets (Recent Items, Views, document status rows) share one item markup
+     (GadgetList: a link with an icon and its label; a document status row is the item itself) --%>
+.gadget-list {
+	display: flex;
+	flex-direction: column;
+}
+.dashboard-widget .gadget-list-item {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: var(--zk-gadget-item-height);
+	padding: 0 var(--zk-spacing-3) 0 calc(var(--zk-menu-item-indent) + 1px);
+	line-height: var(--zk-spacing-5);
+	color: var(--zk-gadget-recent-item-text-color);
+	text-decoration: none;
+	cursor: pointer;
+}
+<%-- icon to label: the link's gap (a document status row has no icon, and its name and count need none) --%>
+.dashboard-widget a.gadget-list-item {
+	column-gap: var(--zk-spacing-2);
+}
+.dashboard-widget .gadget-list-item:hover {
+	background: var(--zk-gadget-recent-item-hover-background-color);
+	text-decoration: none;
+}
+.dashboard-widget .gadget-list-item > [class*="z-icon-"],
+.dashboard-widget .gadget-list-item > img {
+	flex: 0 0 auto;
+	width: var(--zk-icon-size-md);
+	height: var(--zk-icon-size-md);
+	padding: 0;
+	font-size: var(--zk-icon-size-md);
+	color: inherit;
+}
+<%-- a document status row: the grid cell adds no padding of its own --%>
+.dashboard-widget .z-row-content:has(> .gadget-list-item) {
+	padding: 0;
+}
+<%-- its name label ends in ": "; a flex item would drop that space before the count --%>
+.dashboard-widget .gadget-list-item > .z-label {
+	white-space: pre-wrap;
+}
+<%-- Favorites is a tree (folders, drag and drop); its icon matches the list items --%>
+.fav-tree-panel .z-treecell-text > [class*="z-icon-"] {
+	width: var(--zk-icon-size-md);
+	margin-right: var(--zk-spacing-2);
+	font-size: var(--zk-icon-size-md);
 }
