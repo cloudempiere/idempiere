@@ -389,11 +389,20 @@
 .z-icon-file-text-o {
 	--_icon: url(${c:encodeURL('~./zul/img/icons/file-text.svg')});
 }
+.z-icon-comment {
+	--_icon: url(${c:encodeURL('~./zul/img/icons/message-square.svg')});
+}
+.z-icon-exchange {
+	--_icon: url(${c:encodeURL('~./zul/img/icons/arrow-left-right.svg')});
+}
 .z-icon-random {
 	--_icon: url(${c:encodeURL('~./zul/img/icons/shuffle.svg')});
 }
 .z-icon-sitemap {
 	--_icon: url(${c:encodeURL('~./zul/img/icons/network.svg')});
+}
+.z-icon-sign-out {
+	--_icon: url(${c:encodeURL('~./zul/img/icons/log-out.svg')});
 }
 .z-icon-spinner {
 	--_icon: url(${c:encodeURL('~./zul/img/icons/loader.svg')});

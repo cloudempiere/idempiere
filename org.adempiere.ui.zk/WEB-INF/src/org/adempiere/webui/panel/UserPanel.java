@@ -435,24 +435,32 @@ public class UserPanel implements EventListener<Event>, Composer<Component>, Ser
 		ToolBarButton btnChangeRole = new ToolBarButton();
 		btnChangeRole.setLabel(Msg.getMsg(ctx, "changeRole"));
 		btnChangeRole.setSclass("user-menu-item");
+		if (ThemeManager.isUseFontIconForImage())
+			btnChangeRole.setIconSclass(Icon.getIconSclass("exchange"));
 		btnChangeRole.addEventListener(Events.ON_CLICK, evt -> { userPopup.close(); onChangeRole(); });
 		layout.appendChild(btnChangeRole);
 
 		ToolBarButton btnPreference = new ToolBarButton();
 		btnPreference.setLabel(Msg.getMsg(ctx, "Preference"));
 		btnPreference.setSclass("user-menu-item");
+		if (ThemeManager.isUseFontIconForImage())
+			btnPreference.setIconSclass(Icon.getIconSclass("cog"));
 		btnPreference.addEventListener(Events.ON_CLICK, evt -> { userPopup.close(); onPreference(); });
 		layout.appendChild(btnPreference);
 
 		ToolBarButton btnFeedback = new ToolBarButton();
 		btnFeedback.setLabel(Msg.getMsg(ctx, "Feedback"));
 		btnFeedback.setSclass("user-menu-item");
+		if (ThemeManager.isUseFontIconForImage())
+			btnFeedback.setIconSclass(Icon.getIconSclass("comment"));
 		btnFeedback.addEventListener(Events.ON_CLICK, evt -> { userPopup.close(); onFeedback(); });
 		layout.appendChild(btnFeedback);
 
 		ToolBarButton btnRoleInfo = new ToolBarButton();
 		btnRoleInfo.setLabel(Msg.getMsg(ctx, "RoleInfo"));
 		btnRoleInfo.setSclass("user-menu-item");
+		if (ThemeManager.isUseFontIconForImage())
+			btnRoleInfo.setIconSclass(Icon.getIconSclass("info-circle"));
 		btnRoleInfo.addEventListener(Events.ON_CLICK, evt -> { userPopup.close(); onRoleInfo(); });
 		layout.appendChild(btnRoleInfo);
 
@@ -466,6 +474,8 @@ public class UserPanel implements EventListener<Event>, Composer<Component>, Ser
 		ToolBarButton btnLogout = new ToolBarButton();
 		btnLogout.setLabel(Msg.getMsg(ctx, "Logout"));
 		btnLogout.setSclass("user-menu-item user-menu-logout");
+		if (ThemeManager.isUseFontIconForImage())
+			btnLogout.setIconSclass(Icon.getIconSclass("sign-out"));
 		btnLogout.addEventListener(Events.ON_CLICK, evt -> { userPopup.close(); onLogout(); });
 		layout.appendChild(btnLogout);
 
