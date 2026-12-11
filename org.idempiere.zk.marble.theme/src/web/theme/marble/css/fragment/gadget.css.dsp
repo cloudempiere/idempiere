@@ -252,6 +252,44 @@
 	position: relative;
 	width: 100%;
 }
+<%-- Performance meters reflow: two per row where each gets at least 160px,
+     otherwise one per row, so the gauge and its labels stay readable in a
+     narrow dashboard column. Cards in a row share the same height. --%>
+.performance-panel .z-grid-body > table,
+.performance-panel .z-grid-body > table > tbody {
+	display: block;
+	width: 100%;
+}
+.performance-panel .z-grid-body tr.z-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--zk-spacing-3);
+	padding-bottom: var(--zk-spacing-3);
+	border: none;
+	background-color: transparent;
+}
+.performance-panel .z-grid-body td.z-row-inner {
+	display: block;
+	flex: 1 1 160px;
+	min-width: 0;
+}
+.performance-panel .z-row-content {
+	height: 100%;
+	padding: 0;
+}
+.performance-panel .performance-indicator-box {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+.performance-panel .performance-indicator-title {
+	flex: 1;
+	padding: var(--zk-spacing-2) var(--zk-spacing-3);
+}
+.performance-panel .performance-indicator {
+	width: auto;
+	margin: var(--zk-spacing-3) var(--zk-spacing-3) var(--zk-spacing-2);
+}
 .gauge-indicator-title {
 	text-align: center;
 	padding-top: 1px; 
