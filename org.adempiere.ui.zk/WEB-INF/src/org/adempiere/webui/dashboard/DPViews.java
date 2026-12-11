@@ -18,10 +18,8 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-import org.adempiere.webui.LayoutUtils;
 import org.adempiere.webui.apps.AEnv;
-import org.adempiere.webui.component.FlexVlayout;
-import org.adempiere.webui.component.ToolBarButton;
+import org.adempiere.webui.component.GadgetList;
 import org.adempiere.webui.component.Window;
 import org.adempiere.webui.panel.ADForm;
 import org.adempiere.webui.session.SessionManager;
@@ -42,7 +40,7 @@ import org.zkoss.zk.ui.Component;
 import org.zkoss.zk.ui.event.Event;
 import org.zkoss.zk.ui.event.EventListener;
 import org.zkoss.zk.ui.event.Events;
-import org.zkoss.zul.Layout;
+import org.zkoss.zul.A;
 
 /**
  * Dashboard gadget: List of Info views
@@ -54,6 +52,9 @@ public class DPViews extends DashboardPanel implements EventListener<Event> {
 	 * generated serial id
 	 */
 	private static final long serialVersionUID = 8375414665766937581L;
+
+	/** Item link attribute holding the action: InfoAccount, InfoSchedule or the info window name */
+	private static final String ACTION_ATTR = "DPViews.action";
 
 	/**
 	 * Default constructor
@@ -67,41 +68,26 @@ public class DPViews extends DashboardPanel implements EventListener<Event> {
 
 	/**
 	 * Layout panel
-	 * @return {@link Layout}
+	 * @return {@link GadgetList}
 	 */
-	private Layout createViewPanel()
+	private GadgetList createViewPanel()
 	{
-		FlexVlayout vbox = new FlexVlayout();
+		GadgetList vbox = new GadgetList();
+		boolean fontIcon = ThemeManager.isUseFontIconForImage();
 
 		if (MSysConfig.getBooleanValue(MSysConfig.DPViews_ShowInfoAccount, true, Env.getAD_Client_ID(Env.getCtx()))
 				&& MRole.getDefault().isShowAcct() && MRole.getDefault().isAllow_Info_Account())
 		{
-			ToolBarButton btnViewItem = new ToolBarButton("InfoAccount");
-			btnViewItem.setSclass("link");
-			btnViewItem.setLabel(Util.cleanAmp(Msg.getMsg(Env.getCtx(), "InfoAccount")));
-			if (ThemeManager.isUseFontIconForImage())
-				btnViewItem.setIconSclass(Icon.getIconSclass(Icon.INFO_ACCOUNT));
-			else
-				btnViewItem.setImage(ThemeManager.getThemeResource("images/InfoAccount16.png"));
-			btnViewItem.addEventListener(Events.ON_CLICK, this);
-			vbox.appendChild(btnViewItem);
-			if (ThemeManager.isUseFontIconForImage())
-				LayoutUtils.addSclass("medium-toolbarbutton toolbarbutton-with-text", btnViewItem);
+			addItem(vbox, "InfoAccount", Util.cleanAmp(Msg.getMsg(Env.getCtx(), "InfoAccount")),
+					fontIcon ? Icon.getIconSclass(Icon.INFO_ACCOUNT) : null,
+					fontIcon ? null : ThemeManager.getThemeResource("images/InfoAccount16.png"));
 		}
 		if (MSysConfig.getBooleanValue(MSysConfig.DPViews_ShowInfoSchedule, true, Env.getAD_Client_ID(Env.getCtx()))
 				&& MRole.getDefault().isAllow_Info_Schedule())
 		{
-			ToolBarButton btnViewItem = new ToolBarButton("InfoSchedule");
-			btnViewItem.setSclass("link");
-			btnViewItem.setLabel(Util.cleanAmp(Msg.getMsg(Env.getCtx(), "InfoSchedule")));
-			if (ThemeManager.isUseFontIconForImage())
-				btnViewItem.setIconSclass(Icon.getIconSclass(Icon.INFO_SCHEDULE));
-			else
-				btnViewItem.setImage(ThemeManager.getThemeResource("images/InfoSchedule16.png"));
-			btnViewItem.addEventListener(Events.ON_CLICK, this);
-			vbox.appendChild(btnViewItem);
-			if (ThemeManager.isUseFontIconForImage())
-				LayoutUtils.addSclass("medium-toolbarbutton toolbarbutton-with-text", btnViewItem);
+			addItem(vbox, "InfoSchedule", Util.cleanAmp(Msg.getMsg(Env.getCtx(), "InfoSchedule")),
+					fontIcon ? Icon.getIconSclass(Icon.INFO_SCHEDULE) : null,
+					fontIcon ? null : ThemeManager.getThemeResource("images/InfoSchedule16.png"));
 		}
 
 		List<MInfoWindow> listAll = new Query(Env.getCtx(), MInfoWindow.Table_Name, "IsValid='Y'", null)
@@ -150,19 +136,17 @@ public class DPViews extends DashboardPanel implements EventListener<Event> {
 						image = userDef.getImageURL();
 				} 
 
-				ToolBarButton btnViewItem = new ToolBarButton(info.getName());
-				btnViewItem.setSclass("link");
-				btnViewItem.setLabel(name);
-
+				String iconSclass = null;
+				String imageUrl = null;
 				if (MAttachment.isAttachmentURLPath(image))
 				{
-					btnViewItem.setImage(MAttachment.getImageAttachmentURLFromPath(null, image));
+					imageUrl = MAttachment.getImageAttachmentURLFromPath(null, image);
 				}
 				else if (image.indexOf("://") > 0)
 				{
-					btnViewItem.setImage(image);
+					imageUrl = image;
 				}
-				else if (ThemeManager.isUseFontIconForImage()) 
+				else if (fontIcon) 
 				{
 					if (image.endsWith("16.png"))
 						image = image.replace("16.png", "");
@@ -170,20 +154,32 @@ public class DPViews extends DashboardPanel implements EventListener<Event> {
 						image = image.replace("24.png", "");					
 					else if (image.endsWith(".png"))
 						image = image.replace(".png", "");
-					btnViewItem.setIconSclass(Icon.getIconSclass(image));
+					iconSclass = Icon.getIconSclass(image);
 				}
 				else
 				{
-					btnViewItem.setImage(ThemeManager.getThemeResource("images/" + image));
+					imageUrl = ThemeManager.getThemeResource("images/" + image);
 				}
-				btnViewItem.addEventListener(Events.ON_CLICK, this);
-				vbox.appendChild(btnViewItem);
-				if (ThemeManager.isUseFontIconForImage())
-					LayoutUtils.addSclass("medium-toolbarbutton toolbarbutton-with-text", btnViewItem);
+				addItem(vbox, info.getName(), name, iconSclass, imageUrl);
 			}
 		}
 
 		return vbox;
+	}
+
+	/**
+	 * Add one view link to the list
+	 * @param list gadget list
+	 * @param action InfoAccount, InfoSchedule or the info window name, see {@link #onEvent(Event)}
+	 * @param label link text
+	 * @param iconSclass font icon class, or null
+	 * @param image image URL, or null
+	 */
+	private void addItem(GadgetList list, String action, String label, String iconSclass, String image)
+	{
+		A item = list.appendItem(label, iconSclass, image, "link");
+		item.setAttribute(ACTION_ATTR, action);
+		item.addEventListener(Events.ON_CLICK, this);
 	}
 
 	@Override
@@ -194,10 +190,9 @@ public class DPViews extends DashboardPanel implements EventListener<Event> {
 
 		if(eventName.equals(Events.ON_CLICK))
 		{
-			if(comp instanceof ToolBarButton)
+			if(comp instanceof A && comp.getAttribute(ACTION_ATTR) != null)
 			{
-				ToolBarButton btn = (ToolBarButton) comp;
-				String actionCommand = btn.getName();
+				String actionCommand = (String) comp.getAttribute(ACTION_ATTR);
 
 				if (actionCommand.equals("InfoAccount"))
 				{

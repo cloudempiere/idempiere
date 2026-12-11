@@ -129,6 +129,38 @@ table.z-vbox > tbody > tr > td > table {
 
 <c:include page="fragment/window-size.css.dsp" />
 
+<%-- ZK 11 no longer ships the icon layer in zul: the FontAwesome and ZK85Icons fonts and
+     the z-icon-* classes. There is no ZK 11 Breeze jar, and Breeze 10.3 expects that layer
+     in zul. The ZK 11 iceblue_c jar, always installed, carries it: include its classes,
+     then point the fonts at its files (its own rules resolve against the current theme,
+     which has no font files; a later rule with the same descriptors wins).
+     The classes go in a cascade layer: loaded after ZK's own CSS, their base rule
+     (display: inline-block on every z-icon-*) would otherwise show elements ZK hides,
+     such as the panel drag handle. Unlayered rules always win over a layer. --%>
+@layer idempiere-icon-layer {
+<c:include page="~./iceblue_c/zul/font/font-awesome.css.dsp" />
+}
+@font-face {
+	font-family: 'ZK85Icons';
+	font-weight: normal;
+	font-style: normal;
+	src: url(${c:encodeURL('~./iceblue_c/zul/less/font/ZK85Icons.woff')}) format("woff"), url(${c:encodeURL('~./iceblue_c/zul/less/font/ZK85Icons.ttf')}) format("truetype");
+}
+@font-face {
+	font-family: 'FontAwesome';
+	font-weight: 900;
+	font-style: normal;
+	font-display: block;
+	src: url(${c:encodeURL('~./iceblue_c/zul/less/font/fa-solid-900.woff2')}) format("woff2"), url(${c:encodeURL('~./iceblue_c/zul/less/font/fa-solid-900.ttf')}) format("truetype");
+}
+@font-face {
+	font-family: 'FontAwesome';
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+	src: url(${c:encodeURL('~./iceblue_c/zul/less/font/fa-regular-400.woff2')}) format("woff2"), url(${c:encodeURL('~./iceblue_c/zul/less/font/fa-regular-400.ttf')}) format("truetype");
+}
+
 <c:include page="fragment/font-icons.css.dsp" />
 
 <c:if test="${u:isThemeHasCustomCSSFragment()}">

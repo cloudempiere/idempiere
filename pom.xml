@@ -86,6 +86,7 @@
 				<module>org.idempiere.redis.service.test</module>
 				<module>org.idempiere.zk.breeze.theme</module>
 				<module>org.idempiere.zk.iceblue_c.theme</module>
+				<module>org.idempiere.zk.marble.theme</module>
 				<module>org.idempiere.p2.targetplatform</module>		
 				<module>org.idempiere.bouncy.castle-feature</module>
 				<module>coverage-report</module>
@@ -115,6 +116,7 @@
 				<module>org.idempiere.zk.extra</module>
 				<module>org.idempiere.zk.breeze.theme</module>
 				<module>org.idempiere.zk.iceblue_c.theme</module>
+				<module>org.idempiere.zk.marble.theme</module>
 				<module>javax.websocket-api.fragment</module>
 				<module>org.idempiere.printformat.editor</module>
 				<module>org.idempiere.zk.billboard</module>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright (C) 2009 Low Heng Sin
+Copyright (C) 2009 Idalica Corporation
+-->
+<zk>
+<zscript>
+    import org.compiere.Adempiere;
+	var isLoginInfoShown = Adempiere.isLoginInfoShown();
+	var isVersionShown = Adempiere.isVersionShown();
+</zscript>
+<div>
+	<label multiline="true" value="iDempiere 14 Dev Build Online Demonstration" if="${isVersionShown == true}"
+		sclass="login-vendor-title" />
+</div>
+</zk>

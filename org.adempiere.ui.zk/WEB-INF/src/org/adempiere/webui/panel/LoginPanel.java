@@ -114,7 +114,7 @@ public class LoginPanel extends Window implements EventListener<Event>
 	/**
 	 * generated serial id
 	 */
-	private static final long serialVersionUID = -7859522563172088496L;
+	private static final long serialVersionUID = -6867968494595402217L;
 
 	public static final String ROLE_TYPES_WEBUI = "NULL,ZK,SS";  //webui,support+null
 
@@ -136,7 +136,9 @@ public class LoginPanel extends Window implements EventListener<Event>
     protected Checkbox chkRememberMe;
     protected Checkbox chkSelectRole;
     protected A btnResetPassword;
-    protected ConfirmPanel pnlButtons; 
+    /** Shows or hides the typed password (client side only) */
+    protected Button btnShowPassword;
+    protected ConfirmPanel pnlButtons;
     protected boolean email_login = MSysConfig.getBooleanValue(MSysConfig.USE_EMAIL_FOR_LOGIN, false);
     protected String validLstLanguage = null;
 
@@ -260,7 +262,7 @@ public class LoginPanel extends Window implements EventListener<Event>
     }
 
 	private boolean isLabelAboveInput() {
-		return LayoutUtils.isLabelAboveInputForSmallWidth();
+		return LayoutUtils.isLoginLabelAboveInput();
 	}
 
     /**
@@ -319,15 +321,22 @@ public class LoginPanel extends Window implements EventListener<Event>
     	tr.appendChild(td);
     	td.setSclass(ITheme.LOGIN_LABEL_CLASS);
     	td.appendChild(lblPassword);
+    	boolean isShowResetPassword = MSysConfig.getBooleanValue(MSysConfig.LOGIN_SHOW_RESETPASSWORD, true);
 		if (isLabelAboveInput()) {
+			// labels above the fields: the reset link sits on the password label row
+			if (isShowResetPassword) {
+				td.appendChild(btnResetPassword);
+				btnResetPassword.addEventListener(Events.ON_CLICK, this);
+			}
 			tr = new Tr();
 			table.appendChild(tr);
 			td.setSclass(td.getSclass() + " form-label-above-input");
 		}
     	td = new Td();
-    	td.setSclass(ITheme.LOGIN_FIELD_CLASS);
+    	td.setSclass(ITheme.LOGIN_FIELD_CLASS + " login-password-field");
     	tr.appendChild(td);
     	td.appendChild(txtPassword);
+    	td.appendChild(btnShowPassword);
 
     	tr = new Tr();
         tr.setId("rowLanguage");
@@ -345,23 +354,8 @@ public class LoginPanel extends Window implements EventListener<Event>
     	td.setSclass(ITheme.LOGIN_FIELD_CLASS);
     	tr.appendChild(td);
     	td.appendChild(lstLanguage);
-    	
-    	tr = new Tr();
-        tr.setId("rowSelectRole");
-        table.appendChild(tr);
-        td = new Td();
-    	tr.appendChild(td);
-    	td.setSclass(ITheme.LOGIN_LABEL_CLASS);
-    	td.appendChild(new Label(""));
-		if (isLabelAboveInput()) {
-			tr = new Tr();
-			table.appendChild(tr);
-		}
-    	td = new Td();
-    	td.setSclass(ITheme.LOGIN_FIELD_CLASS);
-    	tr.appendChild(td);
-    	td.appendChild(chkSelectRole);
 
+    	// Remember Me first, then Select Role
     	if (MSystem.isZKRememberUserAllowed()) {
         	tr = new Tr();
             tr.setId("rowRememberMe");
@@ -380,7 +374,23 @@ public class LoginPanel extends Window implements EventListener<Event>
         	td.appendChild(chkRememberMe);
     	}
 
-    	if (MSysConfig.getBooleanValue(MSysConfig.LOGIN_SHOW_RESETPASSWORD, true)) {
+    	tr = new Tr();
+        tr.setId("rowSelectRole");
+        table.appendChild(tr);
+        td = new Td();
+    	tr.appendChild(td);
+    	td.setSclass(ITheme.LOGIN_LABEL_CLASS);
+    	td.appendChild(new Label(""));
+		if (isLabelAboveInput()) {
+			tr = new Tr();
+			table.appendChild(tr);
+		}
+    	td = new Td();
+    	td.setSclass(ITheme.LOGIN_FIELD_CLASS);
+    	tr.appendChild(td);
+    	td.appendChild(chkSelectRole);
+
+    	if (isShowResetPassword && !isLabelAboveInput()) {
         	tr = new Tr();
             tr.setId("rowResetPassword");
             table.appendChild(tr);
@@ -388,10 +398,6 @@ public class LoginPanel extends Window implements EventListener<Event>
         	tr.appendChild(td);
         	td.setSclass(ITheme.LOGIN_LABEL_CLASS);
         	td.appendChild(new Label(""));
-			if (isLabelAboveInput()) {
-				tr = new Tr();
-				table.appendChild(tr);
-			}
         	td = new Td();
         	td.setSclass(ITheme.LOGIN_FIELD_CLASS);
         	tr.appendChild(td);
@@ -520,6 +526,30 @@ public class LoginPanel extends Window implements EventListener<Event>
         txtPassword.setCols(25);
         if (MSysConfig.getBooleanValue(MSysConfig.ZK_LOGIN_ALLOW_CHROME_SAVE_PASSWORD, true))
         	txtPassword.setClientAttribute("autocomplete", "current-password");
+
+        // Shows the password while it is being typed, in the browser only (no round trip).
+        // Textbox obscures a password field when it loses focus (the browser then holds only
+        // asterisks), so the button keeps the focus in the field, the field hides the password
+        // again on blur, and the button is not a tab stop.
+        btnShowPassword = new Button();
+        btnShowPassword.setId("btnShowPassword");
+        btnShowPassword.setSclass("login-show-password");
+        btnShowPassword.setIconSclass("z-icon-eye");
+        btnShowPassword.setAutodisable("");
+        btnShowPassword.setTabindex(-1);
+        btnShowPassword.setClientAttribute("aria-pressed", "false");
+        btnShowPassword.setWidgetListener("onBind",
+        		"jq(this.$n()).on('mousedown', function (e) { e.preventDefault(); });");
+        btnShowPassword.setWidgetListener(Events.ON_CLICK,
+        		"var inp = this.$f('txtPassword').getInputNode(), show = inp.type == 'password';"
+        		+ "inp.type = show ? 'text' : 'password';"
+        		+ "this.$n().setAttribute('aria-pressed', show);"
+        		+ "jq(this.$n()).find('i').toggleClass('z-icon-eye', !show).toggleClass('z-icon-eye-slash', show);");
+        txtPassword.setWidgetListener(Events.ON_BLUR,
+        		"this.getInputNode().type = 'password';"
+        		+ "var btn = this.$f('btnShowPassword');"
+        		+ "if (btn && btn.$n()) { btn.$n().setAttribute('aria-pressed', 'false');"
+        		+ "jq(btn.$n()).find('i').addClass('z-icon-eye').removeClass('z-icon-eye-slash'); }");
 
         lstLanguage = new Combobox();
         lstLanguage.setAutocomplete(true);
@@ -677,7 +707,13 @@ public class LoginPanel extends Window implements EventListener<Event>
     	chkSelectRole.setLabel(Msg.getMsg(language, "SelectRole"));
     	btnResetPassword.setLabel(Msg.getMsg(language, "ForgotMyPassword"));
     	lblLogin.setValue(Msg.getMsg(language, "LoginHeader"));
-    	pnlButtons.getButton(ConfirmPanel.A_OK).setLabel(Util.cleanAmp(Msg.getMsg(language, ConfirmPanel.A_OK)));
+    	// optional messages: used only once they exist in the dictionary
+    	if (email_login && Msg.hasMsg(ctx, "UsernameOrEmail"))
+    		txtUserId.setPlaceholder(Msg.getMsg(language, "UsernameOrEmail"));
+    	String showPassword = Msg.getMsg(language, Msg.hasMsg(ctx, "ShowPassword") ? "ShowPassword" : "Show");
+    	btnShowPassword.setTooltiptext(showPassword);
+    	btnShowPassword.setClientAttribute("aria-label", showPassword);
+    	pnlButtons.getButton(ConfirmPanel.A_OK).setLabel(Util.cleanAmp(Msg.getMsg(language, "Login")));
     	pnlButtons.getButton(ConfirmPanel.A_HELP).setLabel(Util.cleanAmp(Msg.getMsg(language, ConfirmPanel.A_HELP)));
     }
 

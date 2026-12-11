@@ -338,18 +338,7 @@ public class MenuSearchController implements EventListener<Event>{
 		listbox.addEventListener(ON_POST_SELECT_TREEITEM_EVENT, this);
 		ListHead listhead = new ListHead();
 		listbox.appendChild(listhead);
-		Listheader listheader = new Listheader();
-		listhead.appendChild(listheader);
-		listheader = new Listheader();
-		listheader.setAlign("center");
-		listheader.setValign("middle");
-		ZKUpdateUtil.setWidth(listheader, "28px");
-		listhead.appendChild(listheader);
-		listheader = new Listheader();
-		listheader.setAlign("center");
-		listheader.setValign("middle");
-		ZKUpdateUtil.setWidth(listheader, "28px");
-		listhead.appendChild(listheader);
+		listhead.appendChild(new Listheader());
 		
 		layout.addEventListener(ON_SEARCH_ECHO_EVENT, this);
 		layout.addEventListener(ON_LOAD_MORE_EVENT, this);
@@ -473,6 +462,8 @@ public class MenuSearchController implements EventListener<Event>{
 		List<MenuItem> subList = fullModel.subList(INITIAL_LOADING_SIZE, fullModel.size());
 		lml.addAll(subList);
 		fullModel = null;
+		// the user asked for all items: render them now, not screen by screen while scrolling
+		listbox.renderAll();
 		listbox.setSelectedIndex(INITIAL_LOADING_SIZE);
 		Clients.scrollIntoView(listbox.getSelectedItem());
 	}
@@ -553,7 +544,8 @@ public class MenuSearchController implements EventListener<Event>{
 	 * @param completedCallback callback invoked after the search has completed, null if not needed
 	 */
 	public void search(String value, Runnable completedCallback) {
-		listbox.setModel((ListModel<?>)null);
+		// keep the current results until the new ones replace them: clearing the list first showed
+		// the empty list for one round trip, and the new rows then pushed it down (layout shift)
 		Events.echoEvent(ON_SEARCH_ECHO_EVENT, layout, new SearchEventData(value, completedCallback));
 	}
 	
@@ -722,6 +714,8 @@ public class MenuSearchController implements EventListener<Event>{
 	private class MenuItemRenderer implements ListitemRenderer<MenuItem>, ListitemRendererExt {
 		private static final String REMOVE_FROM_FAVOURITES_MSG = "RemoveFromFavourites";
 		private static final String ADD_TO_FAVOURITES_MSG = "AddToFavourites";		
+		/** Style class of the row cell (icon, label, New and favourite buttons) */
+		private static final String ITEM_SCLASS = "menu-search-list-item";
 
 		@Override
 		public Listitem newListitem(org.zkoss.zul.Listbox listbox) {
@@ -776,14 +770,13 @@ public class MenuSearchController implements EventListener<Event>{
     				cell.appendChild(new Label(label));
 			}
 			
+			// one cell per row: icon and label, then the New and favourite buttons
+			cell.setSclass(ITEM_SCLASS);
 			item.appendChild(cell);
 			cell.setTooltiptext(data.getDescription());
 			item.setValue(data);
 			item.addEventListener(Events.ON_CLICK, MenuSearchController.this);
 			
-			cell = new Listcell();
-			cell.setSclass("menu-search-list-toolbar-cell");
-			item.appendChild(cell);
 			boolean isWindow = data.getType() != null && data.getType().equals("window");
 			if (isWindow) {
 				ToolBarButton newBtn = new ToolBarButton();
@@ -798,9 +791,6 @@ public class MenuSearchController implements EventListener<Event>{
 				cell.appendChild(newBtn);
 			}
 		
-			cell = new Listcell();
-			cell.setSclass("menu-search-list-toolbar-cell");
-			item.appendChild(cell);
 			MTreeNode node = null;
 			if (data.getData() instanceof MTreeNode) {
 				node = (MTreeNode) data.getData();

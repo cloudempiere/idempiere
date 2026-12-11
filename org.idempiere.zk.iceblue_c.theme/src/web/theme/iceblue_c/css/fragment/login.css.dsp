@@ -174,3 +174,36 @@
 	text-align: center;
 	margin: 4px 0;
 }
+
+/* Password field with the show/hide button over its right edge (LoginPanel btnShowPassword) */
+.login-password-field {
+	white-space: nowrap;
+}
+.login-password-field input.z-textbox {
+	padding-right: 36px;
+}
+.login-show-password.z-button {
+	width: 32px;
+	min-width: 32px;
+	height: 32px;
+	margin-left: -34px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	vertical-align: middle;
+}
+.login-show-password.z-button > [class*="z-icon-"] {
+	color: #555;
+}
+.login-show-password.z-button:hover,
+.login-show-password.z-button:focus-visible {
+	background: rgba(0, 0, 0, 0.06);
+}
+
+/* Reset link on the password label row when labels are above the fields */
+td.login-label.form-label-above-input:has(> .z-a) {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+}

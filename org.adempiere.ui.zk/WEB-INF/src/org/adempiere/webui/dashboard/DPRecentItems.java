@@ -18,13 +18,12 @@ import java.util.List;
 
 import org.adempiere.base.Core;
 import org.adempiere.base.event.EventManager;
-import org.adempiere.webui.component.FlexVlayout;
+import org.adempiere.webui.component.GadgetList;
 import org.adempiere.webui.component.ToolBarButton;
 import org.adempiere.webui.session.SessionManager;
 import org.adempiere.webui.theme.ThemeManager;
 import org.adempiere.webui.util.Icon;
 import org.adempiere.webui.util.ServerPushTemplate;
-import org.adempiere.webui.util.ZKUpdateUtil;
 import org.compiere.model.MQuery;
 import org.compiere.model.MRecentItem;
 import org.compiere.model.MRole;
@@ -49,7 +48,6 @@ import org.zkoss.zk.ui.util.DesktopCleanup;
 import org.zkoss.zul.A;
 import org.zkoss.zul.Image;
 import org.zkoss.zul.Label;
-import org.zkoss.zul.Layout;
 import org.zkoss.zul.Panel;
 import org.zkoss.zul.Panelchildren;
 import org.zkoss.zul.Toolbar;
@@ -73,7 +71,7 @@ public class DPRecentItems extends DashboardPanel implements EventListener<Event
 
 	private static TopicSubscriber topicSubscriber;
 
-	private Layout bxRecentItems;
+	private GadgetList bxRecentItems;
 	
 	/** Login user id */
 	private int AD_User_ID;
@@ -97,8 +95,7 @@ public class DPRecentItems extends DashboardPanel implements EventListener<Event
 
 		Panelchildren recentItemsContent = new Panelchildren();
 		panel.appendChild(recentItemsContent);
-		bxRecentItems = new FlexVlayout();
-		ZKUpdateUtil.setHflex(bxRecentItems, "1");
+		bxRecentItems = new GadgetList();
 		this.setSclass("recentitems-box");
 		recentItemsContent.appendChild(bxRecentItems);
 		
@@ -281,19 +278,13 @@ public class DPRecentItems extends DashboardPanel implements EventListener<Event
 			String label = ri.getLabel();
 			if (label == null)
 				continue;
-			A btnrecentItem = new A();
+			boolean fontIcon = ThemeManager.isUseFontIconForImage();
+			A btnrecentItem = bxRecentItems.appendItem(label, fontIcon ? getIconFile() : null,
+					fontIcon ? null : ThemeManager.getThemeResource(getIconFile()), "menu-href");
 			btnrecentItem.setAttribute(AD_RECENT_ITEM_ID_ATTR, String.valueOf(ri.getAD_RecentItem_ID()));
-			bxRecentItems.appendChild(btnrecentItem);
-			btnrecentItem.setLabel(label);
-			if (ThemeManager.isUseFontIconForImage())
-				btnrecentItem.setIconSclass(getIconFile());
-			else
-				btnrecentItem.setImage(ThemeManager.getThemeResource(getIconFile()));
 			btnrecentItem.setDraggable(DELETE_RECENTITEMS_DROPPABLE);
 			btnrecentItem.addEventListener(Events.ON_CLICK, this);
 			btnrecentItem.addEventListener(Events.ON_DROP, this);
-			btnrecentItem.setSclass("menu-href");
-			ZKUpdateUtil.setHflex(btnrecentItem, "1");
 			
 			riShown++;
 			if (riShown >= maxri)
