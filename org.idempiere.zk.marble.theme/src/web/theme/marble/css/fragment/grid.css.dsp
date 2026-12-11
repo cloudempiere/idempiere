@@ -154,6 +154,14 @@ div.grid-view-color-fieldtype-display > div {
 	height: 80%;
 }
 
+<%-- Marble gives the first cell of every grid in a panel or groupbox a fixed 140px
+     form-label width. iDempiere grids there (dashboard performance meters) are data,
+     not label/field forms: keep the cells equal. --%>
+:is(.z-panel-body, .z-groupbox) .z-grid .z-row-inner:first-child {
+	width: auto;
+	min-width: 0;
+}
+
 <%-- frozen scrolling --%>
 .z-grid-header th.z-frozen-sticky,
 .z-listbox-header th.z-frozen-sticky {
